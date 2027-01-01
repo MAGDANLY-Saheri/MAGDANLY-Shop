@@ -26,7 +26,6 @@
         .category-tree.open { display: block; }
         .category-tree li { padding: 8px 0; cursor: pointer; color: #495057; }
         .category-tree li:hover { color: #007bff; text-decoration: underline; }
-        .sub-categories { padding-left: 15px; list-style: circle; }
 
         /* Products Grid */
         .products-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-content: start; }
@@ -141,7 +140,7 @@
 </div>
 
 <script>
-    // Product Database (Using specific image files requested)
+    // Product Database
     const products = [
         { id: 1, name: 'Deri Sumka', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Gara', 'Ak', 'Gyzyl'] },
         { id: 2, name: 'Kiçi Sumka', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Gara', 'Ak', 'Goňur'] },
@@ -221,7 +220,7 @@
 
     function filterProducts(cat) {
         renderProducts(cat);
-        document.getElementById('sidebar').style.display = 'none'; // Auto hide side drawer on selection
+        document.getElementById('sidebar').style.display = 'none';
     }
 
     // Auth Actions
