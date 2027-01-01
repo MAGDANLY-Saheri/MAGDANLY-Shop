@@ -1,15 +1,18 @@
 <!DOCTYPE html>
-<html lang="tk">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞAHER - Onlayn shop</title>
+    <title>MAGDANLY ŞAHER - Onlayn Shop</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
         body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f8f9fa; }
+        
+        /* Header */
         header { background-color: #222; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
         .logo { font-size: 24px; font-weight: bold; }
         .header-actions { display: flex; gap: 15px; align-items: center; }
+        
         .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .btn-auth { background-color: #444; color: white; }
         .btn-auth:hover { background-color: #666; }
@@ -20,8 +23,10 @@
         .main-container { display: flex; flex: 1; padding: 20px; gap: 20px; }
         
         /* Sidebar (Categories) */
-        .sidebar { width: 280px; display: flex; flex-direction: column; gap: 10px; }
+        .sidebar { width: 280px; display: none; flex-direction: column; gap: 10px; }
+        .sidebar.active { display: flex; }
         .sidebar-title { font-size: 18px; margin-bottom: 5px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; background: #e9ecef; padding: 10px; border-radius: 4px; }
+        
         .category-tree { list-style: none; padding: 0 0 0 20px; display: none; overflow: hidden; transition: max-height 0.3s ease; }
         .category-tree.open { display: block; }
         .category-tree li { padding: 8px 0; cursor: pointer; color: #495057; }
@@ -40,6 +45,7 @@
         .control-group { display: flex; flex-direction: column; gap: 4px; }
         .control-group label { font-size: 14px; color: #6c757d; }
         .control-group select { padding: 8px; border: 1px solid #ced4da; border-radius: 4px; }
+        
         .qty-group { display: flex; align-items: center; border: 1px solid #ced4da; border-radius: 4px; overflow: hidden; width: 140px; }
         .qty-btn { width: 40px; padding: 10px; border: none; background: #e9ecef; cursor: pointer; text-align: center; }
         .qty-input { width: 60px; text-align: center; border: none; outline: none; padding: 10px 0; }
@@ -69,58 +75,58 @@
     <div class="logo">MAGDANLY ŞAHER</div>
     <div class="header-actions">
         <div id="user-area">
-            <button class="btn btn-auth" onclick="openAuthModal()">Hasaba gir / Registrasiýa</button>
+            <button class="btn btn-auth" onclick="openAuthModal()">Hasaba Gir / Kayıt Ol</button>
         </div>
         <button class="btn btn-cart" onclick="openCartModal()">Sepet (<span id="cart-count">0</span>)</button>
     </div>
 </header>
 
-<button class="btn btn-sidebar" onclick="toggleSidebar()">📂 Kategoriýalar</button>
+<button class="btn btn-sidebar" onclick="toggleSidebar()">📂 Kategoriler</button>
 
 <div class="main-container">
-    <aside class="sidebar" id="sidebar" style="display: none;">
-        <div class="sidebar-title" onclick="toggleCategoryGroup('women-cats')">👩 Aýal-gyzlar Sumkasy <span>▼</span></div>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title" onclick="toggleCategoryGroup('women-cats')">👩 Bayan Çantaları <span>▼</span></div>
         <ul id="women-cats" class="category-tree">
-            <li onclick="filterProducts('Kiçi boý')">Kiçi boý</li>
-            <li onclick="filterProducts('Orta boý')">Orta boý</li>
-            <li onclick="filterProducts('Uly boý')">Uly boý</li>
+            <li onclick="filterProducts('Kiçi boý')">Kiçi Boy</li>
+            <li onclick="filterProducts('Orta boý')">Orta Boy</li>
+            <li onclick="filterProducts('Uly boý')">Büyük Boy</li>
             <li onclick="filterProducts('Stil')">Stil</li>
-            <li onclick="filterProducts('Deri sumkalar')">Deri sumkalar</li>
+            <li onclick="filterProducts('Deri sumkalar')">Deri Çantalar</li>
         </ul>
 
-        <div class="sidebar-title" onclick="toggleCategoryGroup('men-cats')">👨 Erkekler Sumkasy <span>▼</span></div>
+        <div class="sidebar-title" onclick="toggleCategoryGroup('men-cats')">👨 Erkek Çantaları <span>▼</span></div>
         <ul id="men-cats" class="category-tree">
-            <li onclick="filterProducts('Erkek göçme')">Göçme sumkalar</li>
-            <li onclick="filterProducts('Erkek deri')">Deri sumkalar</li>
-            <li onclick="filterProducts('Erkek rýukzak')">Rýukzaklar</li>
+            <li onclick="filterProducts('Erkek göçme')">Postacı Çanta</li>
+            <li onclick="filterProducts('Erkek deri')">Deri Çantalar</li>
+            <li onclick="filterProducts('Erkek rýukzak')">Sırt Çantaları</li>
         </ul>
-        <button class="btn btn-auth" style="margin-top:20px;" onclick="filterProducts('all')">Ählisini görkez</button>
+        <button class="btn btn-auth" style="margin-top:20px;" onclick="filterProducts('all')">Hepsini Göster</button>
     </aside>
 
     <main class="products-grid" id="products-grid"></main>
 </div>
 
-<!-- Auth Modal -->
+<!-- Auth Modal (Kayıt/Giriş) -->
 <div class="modal" id="auth-modal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeAuthModal()">✕</button>
-        <h2 id="auth-title">Hasaba gir</h2>
+        <h2 id="auth-title">Giriş Yap</h2>
         <form id="auth-form" onsubmit="handleAuth(event)">
             <div class="form-group" id="name-group" style="display:none;">
-                <label>Adyňyz</label>
+                <label>Adınız</label>
                 <input type="text" id="auth-name">
             </div>
             <div class="form-group">
-                <label>Telefon belgi</label>
+                <label>Telefon Numarası</label>
                 <input type="text" id="auth-phone" required placeholder="+9936X-XXXXXX">
             </div>
             <div class="form-group">
-                <label>Parol</label>
+                <label>Şifre</label>
                 <input type="password" id="auth-pass" required>
             </div>
-            <button class="btn btn-add-cart" style="width:100%;" type="submit" id="auth-submit-btn">Girmek</button>
+            <button class="btn btn-add-cart" style="width:100%;" type="submit" id="auth-submit-btn">Giriş Yap</button>
         </form>
-        <div class="switch-auth" id="switch-auth-text" onclick="toggleAuthMode()">Hasabyňyz ýokmy? Registrasiýa geçiň.</div>
+        <div class="switch-auth" id="switch-auth-text" onclick="toggleAuthMode()">Hesabınız yok mu? Kayıt Olun.</div>
     </div>
 </div>
 
@@ -128,11 +134,11 @@
 <div class="modal" id="cart-modal">
     <div class="modal-content" style="max-width: 600px;">
         <button class="close-modal" onclick="closeCartModal()">✕</button>
-        <h2>Sebeýiňiz</h2>
+        <h2>Sepetiniz</h2>
         <div id="cart-items" style="max-height: 400px; overflow-y: auto;"></div>
-        <h3 style="margin-top: 15px;">Jemi: <span id="cart-total">0</span> MANAT</h3>
+        <h3 style="margin-top: 15px;">Toplam: <span id="cart-total">0</span> MANAT</h3>
         <div class="cart-actions">
-            <!-- Order via apps -->
+            <!-- Doğrudan Uygulama Yönlendirmeleri -->
             <a href="#" class="btn-order whatsapp" id="wa-link" target="_blank">WhatsApp</a>
             <a href="#" class="btn-order imo" id="imo-link" target="_blank">IMO</a>
         </div>
@@ -140,19 +146,19 @@
 </div>
 
 <script>
-    // Product Database
+    // Ürün Veritabanı
     const products = [
-        { id: 1, name: 'Deri Sumka', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Gara', 'Ak', 'Gyzyl'] },
-        { id: 2, name: 'Kiçi Sumka', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Gara', 'Ak', 'Goňur'] },
-        { id: 3, name: 'Orta Sumka', category: 'Orta boý', price: 240, img: '1794670030523.png', colors: ['Gara', 'Goňur', 'Çal'] },
-        { id: 4, name: 'Uly Sumka', category: 'Uly boý', price: 240, img: '1794670041761.png', colors: ['Gara', 'Ak', 'Goňur'] }
+        { id: 1, name: 'Deri Çanta', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Siyah', 'Beyaz', 'Kırmızı'] },
+        { id: 2, name: 'Küçük Çanta', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Siyah', 'Beyaz', 'Kahve'] },
+        { id: 3, name: 'Orta Çanta', category: 'Orta boý', price: 240, img: '1794670030523.png', colors: ['Siyah', 'Kahve', 'Gri'] },
+        { id: 4, name: 'Büyük Çanta', category: 'Uly boý', price: 240, img: '1794670041761.png', colors: ['Siyah', 'Beyaz', 'Kahve'] }
     ];
 
     let cart = [];
     let isLoginMode = true;
     let currentUser = null;
 
-    // Initialize UI
+    // Başlangıç Yüklemeleri
     window.onload = function() {
         const localUser = localStorage.getItem('user');
         if(localUser) {
@@ -164,7 +170,7 @@
 
     function toggleSidebar() {
         const sb = document.getElementById('sidebar');
-        sb.style.display = sb.style.display === 'none' ? 'flex' : 'none';
+        sb.classList.toggle('active');
     }
 
     function toggleCategoryGroup(id) {
@@ -188,13 +194,13 @@
                         <div class="product-price">${p.price} MANAT</div>
                         <div class="product-controls">
                             <div class="control-group">
-                                <label>Reňki:</label>
+                                <label>Renk:</label>
                                 <select id="color-${p.id}">
                                     ${p.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
                                 </select>
                             </div>
                             <div class="control-group">
-                                <label>Mukdary:</label>
+                                <label>Adet:</label>
                                 <div class="qty-group">
                                     <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
                                     <input class="qty-input" type="number" id="qty-${p.id}" value="1" min="1">
@@ -204,7 +210,7 @@
                         </div>
                     </div>
                 </div>
-                <button class="btn-add-cart" onclick="addToCart(${p.id})">Sepete goş</button>
+                <button class="btn-add-cart" onclick="addToCart(${p.id})">Sepete Ekle</button>
             `;
             grid.appendChild(card);
         });
@@ -220,15 +226,15 @@
 
     function filterProducts(cat) {
         renderProducts(cat);
-        document.getElementById('sidebar').style.display = 'none';
+        document.getElementById('sidebar').classList.remove('active');
     }
 
-    // Auth Actions
+    // Yetkilendirme İşlemleri
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
-        document.getElementById('auth-title').innerText = isLoginMode ? "Hasaba gir" : "Registrasiýa";
-        document.getElementById('auth-submit-btn').innerText = isLoginMode ? "Girmek" : "Hasap aç";
-        document.getElementById('switch-auth-text').innerText = isLoginMode ? "Hasabyňyz ýokmy? Registrasiýa geçiň." : "Hasabyňyz barmy? Giriş ediň.";
+        document.getElementById('auth-title').innerText = isLoginMode ? "Giriş Yap" : "Kayıt Ol";
+        document.getElementById('auth-submit-btn').innerText = isLoginMode ? "Giriş Yap" : "Hesap Aç";
+        document.getElementById('switch-auth-text').innerText = isLoginMode ? "Hesabınız yok mu? Kayıt Olun." : "Hesabınız var mı? Giriş Yapın.";
         document.getElementById('name-group').style.display = isLoginMode ? "none" : "block";
     }
 
@@ -249,7 +255,7 @@
                 updateUserUI();
                 closeAuthModal();
             } else {
-                alert("Ulanyjy tapsaýlmady ýa-da parol nädogry.");
+                alert("Kullanıcı bulunamadı veya şifre yanlış.");
             }
         } else {
             const name = document.getElementById('auth-name').value;
@@ -265,9 +271,9 @@
     function updateUserUI() {
         const area = document.getElementById('user-area');
         if(currentUser) {
-            area.innerHTML = `<span>👤 <b>${currentUser.name}</b></span> <button class="btn btn-auth" onclick="logout()">Çyk</button>`;
+            area.innerHTML = `<span>👤 <b>${currentUser.name}</b></span> <button class="btn btn-auth" onclick="logout()">Çık</button>`;
         } else {
-            area.innerHTML = `<button class="btn btn-auth" onclick="openAuthModal()">Hasaba gir / Registrasiýa</button>`;
+            area.innerHTML = `<button class="btn btn-auth" onclick="openAuthModal()">Hasaba Gir / Kayıt Ol</button>`;
         }
     }
 
@@ -277,7 +283,7 @@
         updateUserUI();
     }
 
-    // Cart Management
+    // Sepet Yönetimi
     function addToCart(productId) {
         const product = products.find(p => p.id === productId);
         const color = document.getElementById(`color-${productId}`).value;
@@ -306,7 +312,7 @@
             container.innerHTML += `
                 <div class="cart-item">
                     <div>
-                        <b>${item.product.name}</b> (${item.color}) - ${item.qty} sany
+                        <b>${item.product.name}</b> (${item.color}) - ${item.qty} Adet
                     </div>
                     <div>${sum} MANAT</div>
                 </div>
@@ -316,13 +322,14 @@
         document.getElementById('cart-total').innerText = total;
         document.getElementById('cart-count').innerText = totalCount;
 
-        // Generate Order Links
-        let msg = `Salam, men sargyt etmek isleýärin:\n`;
-        cart.forEach(i => { msg += `- ${i.product.name} (${i.color}): ${i.qty} sany\n`; });
-        msg += `Jemi: ${total} MANAT`;
+        // Doğrudan Sipariş Bağlantıları
+        let msg = `Merhaba, aşağıdaki ürünleri sipariş etmek istiyorum:\n`;
+        cart.forEach(i => { msg += `- ${i.product.name} (${i.color}): ${i.qty} Adet\n`; });
+        msg += `Toplam: ${total} MANAT`;
 
         const encoded = encodeURIComponent(msg);
         document.getElementById('wa-link').href = `https://wa.me/99364535381?text=${encoded}`;
+        // Doğrudan protokol tetikleme
         document.getElementById('imo-link').href = `sip:99364535381?message=${encoded}`;
     }
 
