@@ -1,79 +1,124 @@
-<!DOCTYPE
-<html lang="tk">
+<!DOCTYPE html>
+<html lang="tm">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MAGDANLY ŞAHER</title>
     <style>
+        :root {
+            --primary: #1E56A0;
+            --secondary: #FF6768;
+            --bg: #F8F9FA;
+            --text: #333;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; color: #333; line-height: 1.6; }
-        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: #fff; padding: 1.5rem; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .logo { font-size: 1.8rem; font-weight: bold; letter-spacing: 1px; }
-        .header-actions { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .lang-container { display: flex; align-items: center; background: #fff; padding: 5px 10px; border-radius: 5px; }
-        .lang-icon { margin-right: 5px; }
-        .btn { background: #ff4757; color: white; border: none; padding: 10px 20px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: background 0.3s; }
-        .btn:hover { background: #ff6b81; }
-        .search-container { text-align: center; padding: 20px; background: #fff; border-bottom: 1px solid #ddd; }
-        .search-box { width: 80%; max-width: 500px; padding: 12px; border: 1px solid #ccc; border-radius: 25px; outline: none; transition: border-color 0.3s; }
-        .search-box:focus { border-color: #2a5298; }
-        .categories { padding: 20px; text-align: center; }
-        .scroll-container { display: flex; overflow-x: auto; gap: 15px; padding-bottom: 10px; scrollbar-width: none; }
-        .scroll-container::-webkit-scrollbar { display: none; }
-        .category-card { background: white; padding: 15px; border-radius: 10px; min-width: 120px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s; }
-        .category-card:hover { transform: scale(1.05); }
-        .btn-outline { background: transparent; border: 1px solid #333; color: #333; padding: 8px 15px; border-radius: 50px; cursor: pointer; }
-        .btn-outline:hover { background: #333; color: #fff; }
-        .products { padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
-        .product-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
-        .product-card img { width: 100%; height: 200px; object-fit: cover; }
-        .product-info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .product-title { font-weight: bold; margin-bottom: 10px; }
-        .product-price { color: #e84118; font-weight: bold; font-size: 1.1rem; }
-        .menu { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px; border-top: 1px solid #ddd; position: sticky; bottom: 0; }
-        .menu-item { text-align: center; color: #666; font-size: 0.8rem; }
-        .menu-item.active { color: #2a5298; font-weight: bold; }
+        body { font-family: sans-serif; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+        header { background: var(--primary); color: #fff; padding: 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .lang-btn { background: var(--secondary); color: #fff; border: none; padding: 6px 12px; border-radius: 15px; font-weight: bold; cursor: pointer; margin-left: 5px; }
+        .search-container { padding: 15px; }
+        #search-input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 25px; }
+        .categories { display: flex; gap: 10px; overflow-x: auto; padding: 10px 15px; }
+        .category-btn { background: #fff; border: 1px solid #ccc; padding: 8px 16px; border-radius: 20px; cursor: pointer; white-space: nowrap; }
+        .category-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 15px; }
+        .product-card { background: #fff; border-radius: 10px; padding: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); display: flex; flex-direction: column; gap: 8px; }
+        .product-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 5px; }
+        .price { color: var(--secondary); font-weight: bold; font-size: 1.1rem; }
+        .color-selector, .size-selector { display: flex; gap: 5px; margin-top: 5px; align-items: center; }
+        .color-dot { width: 18px; height: 18px; border-radius: 50%; border: 1px solid #999; cursor: pointer; }
+        .size-box { border: 1px solid #ccc; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 0.9rem; }
+        .size-box.selected { border-color: var(--primary); background: #eef5ff; }
+        .add-to-cart { background: var(--secondary); color: #fff; border: none; padding: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 5px; }
+        nav { position: fixed; bottom: 0; width: 100%; display: flex; justify-content: space-around; background: #fff; border-top: 1px solid #ccc; padding: 12px; }
+        nav a { text-decoration: none; color: var(--text); font-weight: bold; }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">MAGDANLY ŞAHER</div>
-        <div class="header-actions">
-            <div class="lang-container">
-                <span class="lang-icon">🌐</span>
-                <span>Türkmençe</span>
+
+<header>
+    <h1>MAGDANLY ŞAHER</h1>
+    <div>
+        <button class="lang-btn" onclick="switchLanguage('tm')">TM</button>
+        <button class="lang-btn" onclick="switchLanguage('en')">EN</button>
+        <button class="lang-btn" onclick="alert('Sebetde jemi: ' + cart.length + ' haryt')">Sebet (<span id="cart-count">0</span>)</button>
+    </div>
+</header>
+
+<div class="search-container">
+    <input type="text" id="search-input" placeholder="Gözleg..." oninput="filterProducts()">
+</div>
+
+<div class="categories" id="category-container">
+    <button class="category-btn active" onclick="filterByCategory('all')">Ählisi</button>
+    <button class="category-btn" onclick="filterByCategory('shoes')">Aýakgaplar</button>
+    <button class="category-btn" onclick="filterByCategory('clothes')">Egin-eşikler</button>
+    <button class="category-btn" onclick="filterByCategory('electronics')">Elektronika</button>
+</div>
+
+<div class="product-grid" id="product-grid"></div>
+
+<nav>
+    <a href="#">Bas Sahypa</a>
+    <a href="#">Täze</a>
+    <a href="#" onclick="alert('Sebet sahypasy')">Sebet</a>
+</nav>
+
+<script>
+    const translations = {
+        tm: { search: "Gözleg...", all: "Ählisi", shoes: "Aýakgaplar", clothes: "Egin-eşikler", electronics: "Elektronika", add: "Sebete goş" },
+        en: { search: "Search...", all: "All", shoes: "Shoes", clothes: "Clothes", electronics: "Electronics", add: "Add to Cart" }
+    };
+    let currentLang = 'tm';
+    let cart = [];
+    const products = [
+        { id: 1, name: "Aýakgap", price: "150 TMT", category: "shoes", colors: ["#000", "#ff0000"], sizes: ["40", "41", "42"] },
+        { id: 2, name: "Köýnek", price: "80 TMT", category: "clothes", colors: ["#fff", "#0000ff"], sizes: ["S", "M", "L"] },
+        { id: 3, name: "Telewizor", price: "4500 TMT", category: "electronics", colors: ["#000"], sizes: ["55 inch"] }
+    ];
+
+    function renderProducts(filtered = products) {
+        const grid = document.getElementById('product-grid');
+        grid.innerHTML = filtered.map(p => `
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" alt="${p.name}">
+                <h3>${p.name}</h3>
+                <div class="price">${p.price}</div>
+                <div class="color-selector">
+                    ${p.colors.map(c => `<div class="color-dot" style="background:${c}"></div>`).join('')}
+                </div>
+                <div class="size-selector">
+                    ${p.sizes.map(s => `<div class="size-box">${s}</div>`).join('')}
+                </div>
+                <button class="add-to-cart" onclick="addToCart('${p.name}')">${translations[currentLang].add}</button>
             </div>
-            <button class="btn">Hesaba gir</button>
-            <button class="btn">Sebet (0)</button>
-        </div>
-    </header>
-    <div class="search-container">
-        <input type="text" class="search-box" placeholder="Gözleg...">
-    </div>
-    <div class="categories">
-        <div class="scroll-container">
-            <div class="category-card">Aýakgaplar</div>
-            <div class="category-card">Egin-eşikler</div>
-            <div class="category-card">Elektronika</div>
-            <div class="category-card">Öý goşlary</div>
-        </div>
-        <div style="margin-top: 20px;">
-            <button class="btn-outline">Ählisi görme</button>
-        </div>
-    </div>
-    <div class="products">
-        <div class="product-card">
-            <img src="your-image.jpg" alt="Haryt">
-            <div class="product-info">
-                <div class="product-title">Haryt Ady</div>
-                <div class="product-price">150 TMT</div>
-            </div>
-        </div>
-    </div>
-    <div class="menu">
-        <div class="menu-item active">🏠 Bas Sahypa</div>
-        <div class="menu-item">➕ Täze</div>
-        <div class="menu-item">🛒 Sebet</div>
-    </div>
+        `).join('');
+    }
+
+    function filterProducts() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        renderProducts(products.filter(p => p.name.toLowerCase().includes(query)));
+    }
+
+    function filterByCategory(cat) {
+        document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        if (cat === 'all') renderProducts();
+        else renderProducts(products.filter(p => p.category === cat));
+    }
+
+    function addToCart(name) {
+        cart.push(name);
+        document.getElementById('cart-count').innerText = cart.length;
+    }
+
+    function switchLanguage(lang) {
+        currentLang = lang;
+        document.getElementById('search-input').placeholder = translations[lang].search;
+        renderProducts();
+    }
+
+    renderProducts();
+</script>
+
 </body>
 </html>
