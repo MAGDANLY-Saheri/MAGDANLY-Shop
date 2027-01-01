@@ -116,6 +116,7 @@
 
 <div class="main-container">
     <aside class="sidebar" id="sidebar">
+        <!-- Aýal-gyzlar sumkasy -->
         <div class="sidebar-title" onclick="toggleCategoryGroup('women-cats')"><span data-i18n="women_cat">👩 Aýal-gyzlar sumkasy</span> <span>▼</span></div>
         <ul id="women-cats" class="category-tree">
             <li onclick="filterProducts('Kiçi boý')"><span data-i18n="cat_small">Kiçi boý</span></li>
@@ -125,12 +126,21 @@
             <li onclick="filterProducts('Deri sumkalar')"><span data-i18n="cat_leather">Deri sumkalar</span></li>
         </ul>
 
+        <!-- Erkekler sumkasy -->
         <div class="sidebar-title" onclick="toggleCategoryGroup('men-cats')"><span data-i18n="men_cat">👨 Erkekler sumkasy</span> <span>▼</span></div>
         <ul id="men-cats" class="category-tree">
             <li onclick="filterProducts('Erkek göçme')"><span data-i18n="men_small">Göçme sumkalar</span></li>
             <li onclick="filterProducts('Erkek deri')"><span data-i18n="men_leather">Deri sumkalar</span></li>
-            <li onclick="filterProducts('Erkek rýukzak')"><span data-i18n="men_backpack">Rýukzaklar</span></li>
         </ul>
+
+        <!-- Rýukzaklar -->
+        <div class="sidebar-title" onclick="toggleCategoryGroup('backpack-cats')"><span data-i18n="backpack_cat">🎒 Rýukzaklar</span> <span>▼</span></div>
+        <ul id="backpack-cats" class="category-tree">
+            <li onclick="filterProducts('Zenan rýukzak')"><span data-i18n="bp_women">Zenan rýukzaklar</span></li>
+            <li onclick="filterProducts('Erkek rýukzak')"><span data-i18n="bp_men">Erkek rýukzaklar</span></li>
+            <li onclick="filterProducts('Okuw rýukzak')"><span data-i18n="bp_school">Okuw rýukzaklar</span></li>
+        </ul>
+
         <button class="btn btn-sidebar" style="margin: 20px auto 0 auto; width: 100%; text-align: center; background: #eee; color: #333;" onclick="filterProducts('all')"><span data-i18n="show_all">Ählisini görkez</span></button>
     </aside>
 
@@ -183,6 +193,7 @@
             sidebar_btn: "📂 Kategoriýalar",
             women_cat: "👩 Aýal-gyzlar sumkasy",
             men_cat: "👨 Erkekler sumkasy",
+            backpack_cat: "🎒 Rýukzaklar",
             show_all: "Ählisini görkez",
             cat_small: "Kiçi boý",
             cat_medium: "Orta boý",
@@ -191,7 +202,9 @@
             cat_leather: "Deri sumkalar",
             men_small: "Göçme sumkalar",
             men_leather: "Deri sumkalar",
-            men_backpack: "Rýukzaklar",
+            bp_women: "Zenan rýukzaklar",
+            bp_men: "Erkek rýukzaklar",
+            bp_school: "Okuw rýukzaklar",
             auth_title_login: "Hasaba gir",
             auth_title_register: "Hasap aç",
             lbl_name: "Adyňyz",
@@ -221,6 +234,7 @@
             sidebar_btn: "📂 Категории",
             women_cat: "👩 Женские сумки",
             men_cat: "👨 Мужские сумки",
+            backpack_cat: "🎒 Рюкзаки",
             show_all: "Показать все",
             cat_small: "Маленький размер",
             cat_medium: "Средний размер",
@@ -229,7 +243,9 @@
             cat_leather: "Кожаные сумки",
             men_small: "Поясные сумки",
             men_leather: "Кожаные сумки",
-            men_backpack: "Рюкзаки",
+            bp_women: "Женские рюкзаки",
+            bp_men: "Мужские рюкзаки",
+            bp_school: "Школьные рюкзаки",
             auth_title_login: "Вход",
             auth_title_register: "Регистрация",
             lbl_name: "Ваше имя",
@@ -259,6 +275,7 @@
             sidebar_btn: "📂 Kategoriler",
             women_cat: "👩 Bayan Çantaları",
             men_cat: "👨 Erkek Çantaları",
+            backpack_cat: "🎒 Sırt Çantaları",
             show_all: "Hepsini Göster",
             cat_small: "Küçük Boy",
             cat_medium: "Orta Boy",
@@ -267,7 +284,9 @@
             cat_leather: "Deri Çantalar",
             men_small: "Postacı Çanta",
             men_leather: "Deri Çantalar",
-            men_backpack: "Sırt Çantaları",
+            bp_women: "Bayan Sırt Çantaları",
+            bp_men: "Erkek Sırt Çantaları",
+            bp_school: "Okul Çantaları",
             auth_title_login: "Giriş Yap",
             auth_title_register: "Kayıt Ol",
             lbl_name: "Adınız",
@@ -291,6 +310,12 @@
             p3_name: "Orta Çanta",
             p4_name: "Büyük Çanta"
         }
+    };
+
+    const colorTranslations = {
+        tk: { 'Gara': 'Gara', 'Ak': 'Ak', 'Gyzyl': 'Gyzyl', 'Goňur': 'Goňur', 'Çal': 'Çal' },
+        ru: { 'Gara': 'Чёрный', 'Ak': 'Белый', 'Gyzyl': 'Красный', 'Goňur': 'Коричневый', 'Çal': 'Серый' },
+        tr: { 'Gara': 'Siyah', 'Ak': 'Beyaz', 'Gyzyl': 'Kırmızı', 'Goňur': 'Kahverengi', 'Çal': 'Gri' }
     };
 
     let currentLang = 'tk';
@@ -356,7 +381,11 @@
             if(filter !== 'all' && p.category !== filter) return;
 
             const translatedName = translations[currentLang][p.name] || p.name;
-            const colorOptions = p.colors.map(c => `<option value="${c}">${c}</option>`).join('');
+            
+            const colorOptions = p.colors.map(c => {
+                const translatedColor = colorTranslations[currentLang] ? (colorTranslations[currentLang][c] || c) : c;
+                return `<option value="${c}">${translatedColor}</option>`;
+            }).join('');
 
             const card = document.createElement('div');
             card.className = 'product-card';
@@ -487,7 +516,6 @@
                     <div>
                         <b>${translatedName}</b> (${item.color}) - ${item.qty} sany
                     </div>
-                    <div>${sum} MANAT</div>
                 </div>
             `;
         });
