@@ -1,207 +1,114 @@
 <!DOCTYPE html>
 <html lang="tk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞÄHER- Onlayn shop</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            padding: 0;
-            background-color: #f9f9f9;
-        }
-        h1 {
-            text-align: center;
-            color: #333;
-            font-size: 28px;
-            margin-bottom: 5px;
-        }
-        .product-title {
-            text-align: center;
-            font-size: 26px;
-            color: #222;
-            margin-bottom: 20px;
-        }
-        .product-container {
-            max-width: 400px;
-            margin: 0 auto;
-            background: #fff;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-        .product-container img#main-image {
-            width: 100%;
-            height: auto;
-            display: block;
-            border-radius: 4px;
-        }
-        .thumbnails {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-            overflow-x: auto;
-        }
-        .thumbnails img {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            cursor: pointer;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-        }
-        .thumbnails img.active {
-            border-color: #007bff;
-        }
-        .product-info {
-            margin-top: 20px;
-        }
-        .product-info p {
-            font-size: 18px;
-            margin-bottom: 15px;
-            color: #555;
-        }
-        .color-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-            font-size: 18px;
-        }
-        .color-row button {
-            width: 35px;
-            height: 35px;
-            cursor: pointer;
-            font-size: 18px;
-        }
-        .color-row input {
-            width: 45px;
-            text-align: center;
-            font-size: 18px;
-        }
-        .product-info h3 {
-            font-size: 22px;
-            margin-top: 20px;
-            margin-bottom: 15px;
-        }
-        button#add-to-cart {
-            width: 100%;
-            padding: 12px;
-            background-color: #28a745;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 18px;
-            font-weight: bold;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MAGDANLY ŞÄHER - Onlayn shop</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+  }
+  
+  /* Menü stilleri */
+  .navbar {
+    background: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 20px;
+  }
+
+  .nav-menu a {
+    text-decoration: none;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+  }
+
+  /* Mobil uyumluluk */
+  @media (max-width: 768px) {
+    .menu-toggle {
+      display: block;
+    }
+    .nav-menu {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background: #fff;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      padding: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .nav-menu.active {
+      display: flex;
+    }
+  }
+
+  /* Mevcut stiliniz */
+  h1 { text-align: center; color: #333; font-size: 28px; margin-top: 20px; }
+  .product-title { text-align: center; font-size: 26px; color: #222; margin-top: 20px; }
+  .product-container { max-width: 400px; margin: 20px auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+  .product-container img { width: 100%; height: auto; border-radius: 4px; }
+  .thumbnails { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
+  .thumbnails img { width: 80px; height: 80px; object-fit: cover; border: 1px solid #ddd; border-radius: 4px; cursor: pointer; }
+  .thumbnails img.active { border-color: #007bff; }
+  .product-info { margin-top: 20px; }
+  .product-info p { font-size: 18px; margin-bottom: 15px; color: #555; }
+  .color-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .color-row button { width: 35px; height: 35px; cursor: pointer; font-size: 18px; }
+  .color-row input { width: 50px; text-align: center; font-size: 16px; padding: 5px; }
+  button.add-to-cart { width: 100%; padding: 15px; background: #28a745; color: #fff; border: none; font-size: 18px; font-weight: bold; cursor: pointer; border-radius: 4px; margin-top: 20px; }
+</style>
 </head>
 <body>
 
-    <h1>MAGDANLY ŞÄHER-ONLINE SHOP </h1>
-    <div class="product-title">Orta ölçegdäki sumkalar</div>
+<header class="navbar">
+  <div class="logo">MAGDANLY</div>
+  <button class="menu-toggle" id="menu-toggle">☰</button>
+  <nav>
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#">Kiçi boý</a></li>
+      <li><a href="#">Orta boý</a></li>
+      <li><a href="#">Stil</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <div class="product-container">
-        <img id="main-image" src="1794670010007.png" alt="Sumka">
-        
-        <div class="thumbnails" id="thumbnails">
-            <img src="1794670010007.png" class="active" onclick="changeImage(this)">
-            <img src="1794670014070.png" onclick="changeImage(this)">
-            <img src="1794670030523.png" onclick="changeImage(this)">
-            <img src="1794670041761.png" onclick="changeImage(this)">
-            <img src="1794670046315.png" onclick="changeImage(this)">
-            <img src="1794670050805.png" onclick="changeImage(this)">
-        </div>
+<div class="product-title"></div>
+<div class="product-container">
+  <!-- İçerik -->
+</div>
 
-        <div class="product-info">
-            <p>Bahasy: <span id="price">175</span> Manat</p>
+<script>
+  const menuToggle = document.getElementById('menu-toggle');
+  const navMenu = document.getElementById('nav-menu');
 
-            <div class="color-row">
-                <span>Gara:</span>
-                <div>
-                    <button onclick="adjustQuantity('gara', -1)">-</button>
-                    <input type="text" id="qty-gara" value="0" readonly>
-                    <button onclick="adjustQuantity('gara', 1)">+</button>
-                </div>
-            </div>
-            <div class="color-row">
-                <span>Mele:</span>
-                <div>
-                    <button onclick="adjustQuantity('mele', -1)">-</button>
-                    <input type="text" id="qty-mele" value="0" readonly>
-                    <button onclick="adjustQuantity('mele', 1)">+</button>
-                </div>
-            </div>
-            <div class="color-row">
-                <span>Goňur:</span>
-                <div>
-                    <button onclick="adjustQuantity('gonur', -1)">-</button>
-                    <input type="text" id="qty-gonur" value="0" readonly>
-                    <button onclick="adjustQuantity('gonur', 1)">+</button>
-                </div>
-            </div>
-            <div class="color-row">
-                <span>Çal:</span>
-                <div>
-                    <button onclick="adjustQuantity('cal', -1)">-</button>
-                    <input type="text" id="qty-cal" value="0" readonly>
-                    <button onclick="adjustQuantity('cal', 1)">+</button>
-                </div>
-            </div>
-            <div class="color-row">
-                <span>Gara-ak:</span>
-                <div>
-                    <button onclick="adjustQuantity('gara-ak', -1)">-</button>
-                    <input type="text" id="qty-gara-ak" value="0" readonly>
-                    <button onclick="adjustQuantity('gara-ak', 1)">+</button>
-                </div>
-            </div>
-            <div class="color-row">
-                <span>Gyzyl:</span>
-                <div>
-                    <button onclick="adjustQuantity('gyzyl', -1)">-</button>
-                    <input type="text" id="qty-gyzyl" value="0" readonly>
-                    <button onclick="adjustQuantity('gyzyl', 1)">+</button>
-                </div>
-            </div>
+  menuToggle.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+</script>
 
-            <h3>JEMI BAHASY: <span id="total-price">0</span> Manat</h3>
-            <button id="add-to-cart" onclick="addToCart()">Sepete Goş</button>
-        </div>
-    </div>
-
-    <script>
-        const unitPrice = 175;
-        const quantities = { gara: 0, mele: 0, gonur: 0, cal: 0, 'gara-ak': 0, gyzyl: 0 };
-
-        function changeImage(element) {
-            document.getElementById('main-image').src = element.src;
-            document.querySelectorAll('.thumbnails img').forEach(img => img.classList.remove('active'));
-            element.classList.add('active');
-        }
-
-        function adjustQuantity(color, delta) {
-            quantities[color] = Math.max(0, quantities[color] + delta);
-            document.getElementById(`qty-${color}`).value = quantities[color];
-            updateTotal();
-        }
-
-        function updateTotal() {
-            const totalQty = Object.values(quantities).reduce((sum, val) => sum + val, 0);
-            document.getElementById('total-price').innerText = totalQty * unitPrice;
-        }
-
-        function addToCart() {
-            const totalQty = Object.values(quantities).reduce((sum, val) => sum + val, 0);
-            if (totalQty === 0) {
-                alert("Haýyş edýäris, azyndan bir sany önüm saýlaň.");
-                return;
-            }
-            const totalPrice = totalQty * unitPrice;
-            alert(`Jemi ${totalPrice} Manatlyk haryt sepete goşuldy! Söwde edeninñiz üçin sag bolun!`);
-        }
-    </script>
 </body>
 </html>
