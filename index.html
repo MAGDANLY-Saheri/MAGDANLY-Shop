@@ -10,14 +10,11 @@
             text-align: center;
             margin: 20px;
         }
-        h1 {
-            color: #333;
-        }
         .product-card {
             border: 1px solid #ddd;
             padding: 16px;
             max-width: 320px;
-            margin: 20px auto;
+            margin: 0 auto;
             border-radius: 8px;
             text-align: left;
         }
@@ -43,103 +40,132 @@
         }
         .color-row {
             display: flex;
-            justify-content: space-between;
             align-items: center;
             margin-bottom: 10px;
         }
+        .color-row span {
+            width: 80px;
+        }
+        .color-row button {
+            width: 30px;
+            height: 30px;
+            font-size: 16px;
+            cursor: pointer;
+        }
         .color-row input {
             width: 50px;
+            text-align: center;
+            margin: 0 5px;
         }
     </style>
 </head>
 <body>
 
-    <h1>MAGDANLY ŞÄHER-SHOP</h1>
+<div class="product-card">
+    <img id="active-image" class="active-image" src="1794670010007.png" alt="Sumka">
 
-    <div class="product-card">
-        <img id="active-image" class="active-image" src="1794670010007.png" alt="Sumka">
-        
-        <div class="thumb-list">
-            <img src="1794670010007.png" onclick="selectImage('1794670010007.png')">
-            <img src="1794670014070.png" onclick="selectImage('1794670014070.png')">
-            <img src="1794670030523.png" onclick="selectImage('1794670030523.png')">
-        </div>
-
-        <h3>orta ölçegdäki sumkalar</h3>
-        <p>Bahasy: 175 Manat</p>
-
-        <div id="color-inputs">
-            <div class="color-row">
-                <span>Gara:</span>
-                <input type="number" class="qty-input" data-color="Gara" value="0" min="0">
-            </div>
-            <div class="color-row">
-                <span>Mele:</span>
-                <input type="number" class="qty-input" data-color="Mele" value="0" min="0">
-            </div>
-            <div class="color-row">
-                <span>Goňur:</span>
-                <input type="number" class="qty-input" data-color="Goňur" value="0" min="0">
-            </div>
-            <div class="color-row">
-                <span>Çal:</span>
-                <input type="number" class="qty-input" data-color="Çal" value="0" min="0">
-            </div>
-        </div>
-
-        <p><strong id="total-price">JEMI BAHASY: 0 Manat</strong></p>
-
-        <button onclick="addToCart()" style="font-weight: bold; color: green; padding: 10px;">Sepete Goş</button>
-
-        <div id="cart-status" style="margin-top: 15px; font-weight: bold; color: green;"></div>
+    <div class="thumb-list">
+        <img src="1794670010007.png" onclick="selectImage('1794670010007.png')">
+        <img src="1794670014070.png" onclick="selectImage('1794670014070.png')">
+        <img src="1794670030523.png" onclick="selectImage('1794670030523.png')">
+        <img src="1794670041761.png" onclick="selectImage('1794670041761.png')">
+        <img src="1794670046315.png" onclick="selectImage('1794670046315.png')">
+        <img src="1794670050805.png" onclick="selectImage('1794670050805.png')">
     </div>
 
-    <script>
-        function selectImage(src) {
-            document.getElementById('active-image').src = src;
-        }
+    <h3>orta ölçegdäki sumkalar</h3>
+    <p>Bahasy: 175 Manat</p>
 
-        const inputs = document.querySelectorAll('.qty-input');
+    <div id="color-inputs">
+        <div class="color-row">
+            <span>Gara:</span>
+            <button onclick="changeQuantity(this, -1)">-</button>
+            <input type="number" class="qty-input" data-color="Gara" value="0" min="0">
+            <button onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <div class="color-row">
+            <span>Mele:</span>
+            <button onclick="changeQuantity(this, -1)">-</button>
+            <input type="number" class="qty-input" data-color="Mele" value="0" min="0">
+            <button onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <div class="color-row">
+            <span>Goňur:</span>
+            <button onclick="changeQuantity(this, -1)">-</button>
+            <input type="number" class="qty-input" data-color="Goňur" value="0" min="0">
+            <button onclick="changeQuantity(this, 1)">+</button>
+        </div>
+        <div class="color-row">
+            <span>Çal:</span>
+            <button onclick="changeQuantity(this, -1)">-</button>
+            <input type="number" class="qty-input" data-color="Çal" value="0" min="0">
+            <button onclick="changeQuantity(this, 1)">+</button>
+        </div>
+    </div>
+
+    <p><strong id="total-price">JEMI BAHASY: 0 Manat</strong></p>
+    <button onclick="addToCart()">Sepete Goş</button>
+
+    <p id="cart-status"></p>
+</div>
+
+<script>
+    function selectImage(src) {
+        document.getElementById('active-image').src = src;
+    }
+
+    function changeQuantity(button, delta) {
+        const input = button.parentElement.querySelector('.qty-input');
+        let val = parseInt(input.value) || 0;
+        val = Math.max(0, val + delta);
+        input.value = val;
+        updateTotal();
+    }
+
+    const inputs = document.querySelectorAll('.qty-input');
+    inputs.forEach(input => {
+        input.addEventListener('input', updateTotal);
+    });
+
+    function updateTotal() {
+        let totalQty = 0;
         inputs.forEach(input => {
-            input.addEventListener('input', updateTotals);
+            const qty = parseInt(input.value);
+            if (!isNaN(qty) && qty > 0) {
+                totalQty += qty;
+            }
         });
 
-        function updateTotals() {
-            let totalQty = 0;
-            inputs.forEach(input => {
-                const qty = parseInt(input.value);
-                if (!isNaN(qty) && qty > 0) {
-                    totalQty += qty;
-                }
-            });
+        const price = 175;
+        const total = totalQty * price;
+        document.getElementById('total-price').innerText = `JEMI BAHASY: ${total} Manat`;
+    }
 
-            const price = 175;
-            document.getElementById('total-price').innerText = 'JEMI BAHASY: ' + (totalQty * price) + ' Manat';
-        }
+    function addToCart() {
+        const inputs = document.querySelectorAll('.qty-input');
+        let itemsText = "Sepete goşulanlar:<br>";
+        let totalQty = 0;
 
-        function addToCart() {
-            const inputs = document.querySelectorAll('.qty-input');
-            let itemsText = [];
-            let totalQty = 0;
-            const unitPrice = 175;
-
-            inputs.forEach(input => {
-                const qty = parseInt(input.value);
-                if (qty > 0) {
-                    const color = input.getAttribute('data-color');
-                    itemsText.push(qty + ' sany ' + color + ' reňkli');
-                    totalQty += qty;
-                }
-            });
-
-            if (totalQty === 0) {
-                document.getElementById('cart-status').innerText = 'Haýyş edýäris, bar bolan reňklerden azyndan bir sany giriziň.';
-                return;
+        inputs.forEach(input => {
+            const qty = parseInt(input.value);
+            if (!isNaN(qty) && qty > 0) {
+                itemsText += `${qty} sany ${input.getAttribute('data-color')} reňkli sumka<br>`;
+                totalQty += qty;
             }
+        });
 
-            const totalPrice = totalQty * unitPrice;
-            document.getElementById('cart-status').innerText = 'Sepete goşulanlar: ' + itemsText.join(', ') + ' - Jemi: ' + totalPrice + ' Manat.';
+        if (totalQty === 0) {
+            document.getElementById('cart-status').innerText = "Sebet boş, azyndan bir sany önüm saýlaň.";
+            return;
         }
-    </script>
+
+        const unitPrice = 175;
+        const totalPrice = totalQty * unitPrice;
+
+        itemsText += `Jemi: ${totalPrice} Manat.`;
+        document.getElementById('cart-status').innerHTML = itemsText;
+    }
+</script>
+
 </body>
 </html>
