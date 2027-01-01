@@ -10,6 +10,9 @@
             text-align: center;
             margin: 20px;
         }
+        h1 {
+            color: #333;
+        }
         .product-card {
             border: 1px solid #ddd;
             padding: 16px;
@@ -35,7 +38,7 @@
             height: 50px;
             object-fit: cover;
             cursor: pointer;
-            border: 1px solid #ccc;
+            border: 1px solid #ddd;
             border-radius: 4px;
         }
         .color-row {
@@ -51,15 +54,15 @@
 </head>
 <body>
 
-    <h1>MAGDANLY ŞÄHER-VENDOR</h1>
+    <h1>MAGDANLY ŞÄHER-SHOP</h1>
 
     <div class="product-card">
-        <img id="active-image" class="active-image" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500" alt="Örün">
-
+        <img id="active-image" class="active-image" src="1794670010007.png" alt="Sumka">
+        
         <div class="thumb-list">
-            <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=100" onclick="selectImage(this.src)">
-            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=100" onclick="selectImage(this.src)">
-            <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=100" onclick="selectImage(this.src)">
+            <img src="1794670010007.png" onclick="selectImage('1794670010007.png')">
+            <img src="1794670014070.png" onclick="selectImage('1794670014070.png')">
+            <img src="1794670030523.png" onclick="selectImage('1794670030523.png')">
         </div>
 
         <h3>orta ölçegdäki sumkalar</h3>
@@ -68,27 +71,27 @@
         <div id="color-inputs">
             <div class="color-row">
                 <span>Gara:</span>
-                <input type="number" class="qty-input" data-color="Gara" value="0" min="0" oninput="updateTotal()">
+                <input type="number" class="qty-input" data-color="Gara" value="0" min="0">
             </div>
             <div class="color-row">
                 <span>Mele:</span>
-                <input type="number" class="qty-input" data-color="Mele" value="0" min="0" oninput="updateTotal()">
+                <input type="number" class="qty-input" data-color="Mele" value="0" min="0">
             </div>
             <div class="color-row">
                 <span>Goňur:</span>
-                <input type="number" class="qty-input" data-color="Goňur" value="0" min="0" oninput="updateTotal()">
+                <input type="number" class="qty-input" data-color="Goňur" value="0" min="0">
             </div>
             <div class="color-row">
                 <span>Çal:</span>
-                <input type="number" class="qty-input" data-color="Çal" value="0" min="0" oninput="updateTotal()">
+                <input type="number" class="qty-input" data-color="Çal" value="0" min="0">
             </div>
         </div>
 
-        <p><strong>JEMI BAHASY:</strong> <span id="price-display">0</span> Manat</p>
+        <p><strong id="total-price">JEMI BAHASY: 0 Manat</strong></p>
 
-        <button onclick="addToCart()">Sepete Goş</button>
+        <button onclick="addToCart()" style="font-weight: bold; color: green; padding: 10px;">Sepete Goş</button>
 
-        <div id="cart-status" style="margin-top: 15px; font-weight: bold; color: green; white-space: pre-line;"></div>
+        <div id="cart-status" style="margin-top: 15px; font-weight: bold; color: green;"></div>
     </div>
 
     <script>
@@ -96,38 +99,46 @@
             document.getElementById('active-image').src = src;
         }
 
-        function updateTotal() {
-            const inputs = document.querySelectorAll('.qty-input');
+        const inputs = document.querySelectorAll('.qty-input');
+        inputs.forEach(input => {
+            input.addEventListener('input', updateTotals);
+        });
+
+        function updateTotals() {
             let totalQty = 0;
             inputs.forEach(input => {
-                totalQty += parseInt(input.value) || 0;
+                const qty = parseInt(input.value);
+                if (!isNaN(qty) && qty > 0) {
+                    totalQty += qty;
+                }
             });
+
             const price = 175;
-            document.getElementById('price-display').innerText = totalQty * price;
+            document.getElementById('total-price').innerText = 'JEMI BAHASY: ' + (totalQty * price) + ' Manat';
         }
 
         function addToCart() {
             const inputs = document.querySelectorAll('.qty-input');
-            let itemsText = "";
+            let itemsText = [];
             let totalQty = 0;
             const unitPrice = 175;
 
             inputs.forEach(input => {
-                const qty = parseInt(input.value) || 0;
+                const qty = parseInt(input.value);
                 if (qty > 0) {
                     const color = input.getAttribute('data-color');
-                    itemsText += qty + " sany " + color + " reňkli sumka\n";
+                    itemsText.push(qty + ' sany ' + color + ' reňkli');
                     totalQty += qty;
                 }
             });
 
             if (totalQty === 0) {
-                document.getElementById('cart-status').innerText = "Haýyş edýäris, azyndan bir reňk üçin sany giriziň.";
+                document.getElementById('cart-status').innerText = 'Haýyş edýäris, bar bolan reňklerden azyndan bir sany giriziň.';
                 return;
             }
 
             const totalPrice = totalQty * unitPrice;
-            document.getElementById('cart-status').innerText = "Sepete goşulanlar:\n" + itemsText.trim() + "\nJemi: " + totalPrice + " Manat.";
+            document.getElementById('cart-status').innerText = 'Sepete goşulanlar: ' + itemsText.join(', ') + ' - Jemi: ' + totalPrice + ' Manat.';
         }
     </script>
 </body>
