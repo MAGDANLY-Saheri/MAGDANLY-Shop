@@ -42,7 +42,10 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
 .color-qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 6px 8px; background: #f8f9fa; border-radius: 6px; }
 .color-info { display: flex; align-items: center; gap: 10px; }
 .color-dot { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
-.qty-input { width: 65px; padding: 5px; font-size: 16px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+.qty-wrapper { display: flex; align-items: center; border: 1px solid #ccc; border-radius: 4px; overflow: hidden; background: #fff; }
+.qty-btn { width: 30px; height: 30px; background: #f0f0f0; border: none; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; color: #333; }
+.qty-btn:hover { background: #e0e0e0; }
+.qty-input { width: 45px; height: 30px; text-align: center; border: none; font-size: 16px; outline: none; }
 .confirm-btn { background: #28a745; color: #fff; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; font-weight: bold; }
 
 /* Cart Drawer */
@@ -91,27 +94,51 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
         <div class="option-title">Reňk we sanyny saýlaň:</div>
         <div class="color-qty-row" data-color="Gara">
           <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Ak">
           <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Goňur">
           <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Mele">
           <div class="color-info"><span class="color-dot" style="background: #D2B48C;"></span><span>Mele</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Çal">
           <div class="color-info"><span class="color-dot" style="background: #6c757d;"></span><span>Çal</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Gök">
           <div class="color-info"><span class="color-dot" style="background: #2b5c8f;"></span><span>Gök</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <button class="confirm-btn" onclick="addToCart(this, 'Deri Sumka', 240)">Tassyklamak</button>
       </div>
@@ -128,19 +155,35 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
         <div class="option-title">Reňk we sanyny saýlaň:</div>
         <div class="color-qty-row" data-color="Gara">
           <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Ak">
           <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Goňur">
           <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Mele">
           <div class="color-info"><span class="color-dot" style="background: #D2B48C;"></span><span>Mele</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <button class="confirm-btn" onclick="addToCart(this, 'Kiçi Sumka', 240)">Tassyklamak</button>
       </div>
@@ -157,15 +200,27 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
         <div class="option-title">Reňk we sanyny saýlaň:</div>
         <div class="color-qty-row" data-color="Gara">
           <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Goňur">
           <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Çal">
           <div class="color-info"><span class="color-dot" style="background: #6c757d;"></span><span>Çal</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <button class="confirm-btn" onclick="addToCart(this, 'Orta Sumka', 240)">Tassyklamak</button>
       </div>
@@ -182,15 +237,27 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
         <div class="option-title">Reňk we sanyny saýlaň:</div>
         <div class="color-qty-row" data-color="Gara">
           <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Ak">
           <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <div class="color-qty-row" data-color="Goňur">
           <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
-          <input type="number" class="qty-input" value="0" min="0">
+          <div class="qty-wrapper">
+            <button type="button" class="qty-btn" onclick="changeQty(this, -1)">-</button>
+            <input type="number" class="qty-input" value="0" min="0">
+            <button type="button" class="qty-btn" onclick="changeQty(this, 1)">+</button>
+          </div>
         </div>
         <button class="confirm-btn" onclick="addToCart(this, 'Uly Sumka', 240)">Tassyklamak</button>
       </div>
@@ -228,6 +295,15 @@ function filterProducts(category) {
 function toggleCartOptions(button) {
   const options = button.nextElementSibling;
   options.classList.toggle('active');
+}
+
+// Change Quantity Function
+function changeQty(btn, delta) {
+  const input = btn.parentElement.querySelector('.qty-input');
+  let currentVal = parseInt(input.value) || 0;
+  let newEta = currentVal + delta;
+  if (newEta < 0) newEta = 0;
+  input.value = newEta;
 }
 
 // Cart Data
