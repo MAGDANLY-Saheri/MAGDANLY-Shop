@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞÄHER-SHOP</title>
+    <title>MAGDANLY ŞÄHER- Onlayn shop</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -15,6 +15,13 @@
             text-align: center;
             color: #333;
             font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .product-title {
+            text-align: center;
+            font-size: 26px;
+            color: #222;
+            margin-bottom: 20px;
         }
         .product-container {
             max-width: 400px;
@@ -49,11 +56,6 @@
         }
         .product-info {
             margin-top: 20px;
-        }
-        .product-info h2 {
-            font-size: 24px;
-            margin-bottom: 8px;
-            color: #222;
         }
         .product-info p {
             font-size: 18px;
@@ -98,7 +100,8 @@
 </head>
 <body>
 
-    <h1>MAGDANLY ŞÄHER-SHOP</h1>
+    <h1>MAGDANLY ŞÄHER-ONLINE SHOP </h1>
+    <div class="product-title">Orta ölçegdäki sumkalar</div>
 
     <div class="product-container">
         <img id="main-image" src="1794670010007.png" alt="Sumka">
@@ -107,10 +110,12 @@
             <img src="1794670010007.png" class="active" onclick="changeImage(this)">
             <img src="1794670014070.png" onclick="changeImage(this)">
             <img src="1794670030523.png" onclick="changeImage(this)">
+            <img src="1794670041761.png" onclick="changeImage(this)">
+            <img src="1794670046315.png" onclick="changeImage(this)">
+            <img src="1794670050805.png" onclick="changeImage(this)">
         </div>
 
         <div class="product-info">
-            <h2>orta ölçekdäki sumkalar</h2>
             <p>Bahasy: <span id="price">175</span> Manat</p>
 
             <div class="color-row">
@@ -145,6 +150,22 @@
                     <button onclick="adjustQuantity('cal', 1)">+</button>
                 </div>
             </div>
+            <div class="color-row">
+                <span>Gara-ak:</span>
+                <div>
+                    <button onclick="adjustQuantity('gara-ak', -1)">-</button>
+                    <input type="text" id="qty-gara-ak" value="0" readonly>
+                    <button onclick="adjustQuantity('gara-ak', 1)">+</button>
+                </div>
+            </div>
+            <div class="color-row">
+                <span>Gyzyl:</span>
+                <div>
+                    <button onclick="adjustQuantity('gyzyl', -1)">-</button>
+                    <input type="text" id="qty-gyzyl" value="0" readonly>
+                    <button onclick="adjustQuantity('gyzyl', 1)">+</button>
+                </div>
+            </div>
 
             <h3>JEMI BAHASY: <span id="total-price">0</span> Manat</h3>
             <button id="add-to-cart" onclick="addToCart()">Sepete Goş</button>
@@ -153,7 +174,7 @@
 
     <script>
         const unitPrice = 175;
-        const quantities = { gara: 0, mele: 0, gonur: 0, cal: 0 };
+        const quantities = { gara: 0, mele: 0, gonur: 0, cal: 0, 'gara-ak': 0, gyzyl: 0 };
 
         function changeImage(element) {
             document.getElementById('main-image').src = element.src;
@@ -168,12 +189,12 @@
         }
 
         function updateTotal() {
-            const totalQty = quantities.gara + quantities.mele + quantities.gonur + quantities.cal;
+            const totalQty = Object.values(quantities).reduce((sum, val) => sum + val, 0);
             document.getElementById('total-price').innerText = totalQty * unitPrice;
         }
 
         function addToCart() {
-            const totalQty = quantities.gara + quantities.mele + quantities.gonur + quantities.cal;
+            const totalQty = Object.values(quantities).reduce((sum, val) => sum + val, 0);
             if (totalQty === 0) {
                 alert("Haýyş edýäris, azyndan bir sany önüm saýlaň.");
                 return;
