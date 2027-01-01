@@ -9,9 +9,9 @@
             --primary: #0cc0df;
             --secondary: #ff2a5f;
             --text: #222222;
-            --light: #f4f4f4;
+            --light: #fdfbf7;
             --white: #ffffff;
-            --cream: #fff9e6;
+            --cream: #e8dec5;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
@@ -23,8 +23,8 @@
             justify-content: space-between; 
             align-items: center; 
             padding: 15px 20px; 
-            background: #fff9e6; 
-            border-bottom: 2px solid #ffd1aa; 
+            background: var(--cream); 
+            border-bottom: 2px solid #dfd3b5; 
             position: sticky; 
             top: 0; 
             z-index: 1000; 
@@ -32,22 +32,32 @@
         .logo { 
             font-size: 1.4rem; 
             font-weight: 900; 
-            color: #d90429; 
+            color: #1a1a1a; 
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.8);
             padding: 4px 10px;
             border-radius: 8px;
-            border: 1px solid rgba(217, 4, 4, 0.2);
         }
         .header-actions { display: flex; align-items: center; gap: 10px; }
-        .lang-select { padding: 8px 12px; border-radius: 8px; border: 1px solid #ffccaa; background: var(--white); font-weight: bold; cursor: pointer; }
+        .lang-select { padding: 8px 12px; border-radius: 8px; border: 1px solid #c5bba0; background: var(--white); font-weight: bold; cursor: pointer; }
         .cart-btn { background: var(--secondary); color: var(--white); padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
 
         /* Banner */
-        .banner { background: #1a4b8c; color: var(--white); padding: 25px 20px; border-radius: 12px; margin: 15px; display: flex; align-items: center; justify-content: space-between; gap: 15px; }
-        .banner-text h1 { font-size: 1.6rem; margin-bottom: 8px; }
-        .banner-img { max-width: 120px; border-radius: 8px; }
+        .banner { 
+            background: linear-gradient(135deg, #65a30d 0%, #a3e635 100%); 
+            color: #1a3305; 
+            padding: 25px 20px; 
+            border-radius: 12px; 
+            margin: 15px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            gap: 15px;
+            box-shadow: 0 4px 15px rgba(101, 163, 13, 0.2);
+        }
+        .banner-text h1 { font-size: 1.6rem; margin-bottom: 8px; text-shadow: 0 1px 2px rgba(255,255,255,0.4); }
+        .banner-img { max-width: 120px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.5); }
 
         /* Categories */
         .categories { display: flex; gap: 10px; overflow-x: auto; padding: 10px 15px; scrollbar-width: none; }
