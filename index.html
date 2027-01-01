@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞAHER - Onlayn Shop</title>
+    <title>MAGDANLY ŞAHER - Onlayn shop</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f4f6f8; color: #333; }
@@ -13,7 +13,7 @@
         .logo { font-size: 28px; font-weight: bold; letter-spacing: 1px; color: #ff9900; }
         .header-actions { display: flex; gap: 20px; align-items: center; }
         
-        /* Dil Seçici (Yuvarlak Dünya İkonlu) */
+        /* Dil Seçici */
         .lang-container { position: relative; display: flex; align-items: center; background: #333; border-radius: 50px; padding: 5px 15px; border: 1px solid #555; }
         .lang-icon { font-size: 18px; margin-right: 8px; }
         .lang-select { background: transparent; color: white; border: none; padding: 5px; cursor: pointer; outline: none; font-size: 14px; font-weight: bold; }
@@ -29,7 +29,7 @@
 
         .main-container { display: flex; flex: 1; padding: 20px 40px; gap: 40px; }
         
-        /* Sidebar (Kategoriler) */
+        /* Sidebar (Kategoriýalar) */
         .sidebar { width: 300px; display: none; flex-direction: column; gap: 15px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: fit-content; }
         .sidebar.active { display: flex; }
         .sidebar-title { font-size: 20px; margin-bottom: 5px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 8px; transition: 0.2s; }
@@ -95,7 +95,6 @@
 <header>
     <div class="logo">MAGDANLY ŞAHER</div>
     
-    <!-- Dil Seçimi (Dünya İkonu İle) -->
     <div class="lang-container">
         <span class="lang-icon">🌐</span>
         <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
@@ -128,9 +127,9 @@
 
         <div class="sidebar-title" onclick="toggleCategoryGroup('men-cats')"><span data-i18n="men_cat">👨 Erkekler sumkasy</span> <span>▼</span></div>
         <ul id="men-cats" class="category-tree">
-            <li onclick="filterProducts('Erkek göçme')">Göçme sumkalar</li>
-            <li onclick="filterProducts('Erkek deri')">Deri sumkalar</li>
-            <li onclick="filterProducts('Erkek rýukzak')">Rýukzaklar</li>
+            <li onclick="filterProducts('Erkek göçme')"><span data-i18n="men_small">Göçme sumkalar</span></li>
+            <li onclick="filterProducts('Erkek deri')"><span data-i18n="men_leather">Deri sumkalar</span></li>
+            <li onclick="filterProducts('Erkek rýukzak')"><span data-i18n="men_backpack">Rýukzaklar</span></li>
         </ul>
         <button class="btn btn-sidebar" style="margin: 20px auto 0 auto; width: 100%; text-align: center; background: #eee; color: #333;" onclick="filterProducts('all')"><span data-i18n="show_all">Ählisini görkez</span></button>
     </aside>
@@ -138,7 +137,7 @@
     <main class="products-grid" id="products-grid"></main>
 </div>
 
-<!-- Auth Modal (Kayıt/Giriş) -->
+<!-- Auth Modal -->
 <div class="modal" id="auth-modal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeAuthModal()">✕</button>
@@ -146,7 +145,7 @@
         <form id="auth-form" onsubmit="handleAuth(event)">
             <div class="form-group" id="name-group" style="display:none;">
                 <label data-i18n="lbl_name">Adyňyz</label>
-                <input type="text" id="auth-name" required>
+                <input type="text" id="auth-name">
             </div>
             <div class="form-group">
                 <label data-i18n="lbl_phone">Telefon belgi</label>
@@ -190,6 +189,9 @@
             cat_large: "Uly boý",
             cat_style: "Stil",
             cat_leather: "Deri sumkalar",
+            men_small: "Göçme sumkalar",
+            men_leather: "Deri sumkalar",
+            men_backpack: "Rýukzaklar",
             auth_title_login: "Hasaba gir",
             auth_title_register: "Hasap aç",
             lbl_name: "Adyňyz",
@@ -204,7 +206,14 @@
             btn_wa: "WhatsApp",
             btn_imo: "IMO",
             order_label: "Salam, men şulary sargyt etmek isleýärin:",
-            total_label: "Jemi:"
+            total_label: "Jemi:",
+            color_label: "Reňki:",
+            qty_label: "Mukdary:",
+            add_to_cart: "Sepete goş",
+            p1_name: "Deri Sumka",
+            p2_name: "Kiçi Sumka",
+            p3_name: "Orta Sumka",
+            p4_name: "Uly Sumka"
         },
         ru: {
             auth_btn: "Войти / Регистрация",
@@ -218,6 +227,9 @@
             cat_large: "Большой размер",
             cat_style: "Стиль",
             cat_leather: "Кожаные сумки",
+            men_small: "Поясные сумки",
+            men_leather: "Кожаные сумки",
+            men_backpack: "Рюкзаки",
             auth_title_login: "Вход",
             auth_title_register: "Регистрация",
             lbl_name: "Ваше имя",
@@ -232,7 +244,14 @@
             btn_wa: "WhatsApp",
             btn_imo: "IMO",
             order_label: "Здравствуйте, я хочу заказать следующие товары:",
-            total_label: "Итого:"
+            total_label: "Итого:",
+            color_label: "Цвет:",
+            qty_label: "Количество:",
+            add_to_cart: "В корзину",
+            p1_name: "Кожаная сумка",
+            p2_name: "Маленькая сумка",
+            p3_name: "Средняя сумка",
+            p4_name: "Большая сумка"
         },
         tr: {
             auth_btn: "Giriş Yap / Kayıt Ol",
@@ -246,6 +265,9 @@
             cat_large: "Büyük Boy",
             cat_style: "Stil",
             cat_leather: "Deri Çantalar",
+            men_small: "Postacı Çanta",
+            men_leather: "Deri Çantalar",
+            men_backpack: "Sırt Çantaları",
             auth_title_login: "Giriş Yap",
             auth_title_register: "Kayıt Ol",
             lbl_name: "Adınız",
@@ -260,7 +282,14 @@
             btn_wa: "WhatsApp",
             btn_imo: "IMO",
             order_label: "Merhaba, aşağıdaki ürünleri sipariş etmek istiyorum:",
-            total_label: "Toplam:"
+            total_label: "Toplam:",
+            color_label: "Renk:",
+            qty_label: "Adet:",
+            add_to_cart: "Sepete Ekle",
+            p1_name: "Deri Çanta",
+            p2_name: "Küçük Çanta",
+            p3_name: "Orta Çanta",
+            p4_name: "Büyük Çanta"
         }
     };
 
@@ -268,6 +297,7 @@
 
     function changeLanguage(lang) {
         currentLang = lang;
+        localStorage.setItem('selected_lang', lang); 
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             if (translations[lang] && translations[lang][key]) {
@@ -280,19 +310,21 @@
              document.getElementById('auth-submit-btn').innerText = translations[lang]['btn_register'];
         }
 
+        renderProducts(currentFilter);
         updateCartUI();
     }
 
     const products = [
-        { id: 1, name: 'Deri Sumka', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Gara', 'Ak', 'Gyzyl'] },
-        { id: 2, name: 'Kiçi Sumka', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Gara', 'Ak', 'Goňur'] },
-        { id: 3, name: 'Orta Sumka', category: 'Orta boý', price: 240, img: '1794670030523.png', colors: ['Gara', 'Goňur', 'Çal'] },
-        { id: 4, name: 'Uly Sumka', category: 'Uly boý', price: 240, img: '1794670041761.png', colors: ['Gara', 'Ak', 'Goňur'] }
+        { id: 1, name: 'p1_name', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Gara', 'Ak', 'Gyzyl'] },
+        { id: 2, name: 'p2_name', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Gara', 'Ak', 'Goňur'] },
+        { id: 3, name: 'p3_name', category: 'Orta boý', price: 240, img: '1794670030523.png', colors: ['Gara', 'Goňur', 'Çal'] },
+        { id: 4, name: 'p4_name', category: 'Uly boý', price: 240, img: '1794670041761.png', colors: ['Gara', 'Ak', 'Goňur'] }
     ];
 
     let cart = [];
     let isLoginMode = true;
     let currentUser = null;
+    let currentFilter = 'all';
 
     window.onload = function() {
         const localUser = localStorage.getItem('user');
@@ -300,8 +332,10 @@
             currentUser = JSON.parse(localUser);
             updateUserUI();
         }
-        renderProducts('all');
-        changeLanguage('tk');
+
+        const savedLang = localStorage.getItem('selected_lang') || 'tk';
+        document.getElementById('lang-select').value = savedLang;
+        changeLanguage(savedLang);
     }
 
     function toggleSidebar() {
@@ -314,29 +348,31 @@
     }
 
     function renderProducts(filter) {
+        currentFilter = filter;
         const grid = document.getElementById('products-grid');
         grid.innerHTML = '';
 
         products.forEach(p => {
             if(filter !== 'all' && p.category !== filter) return;
 
+            const translatedName = translations[currentLang][p.name] || p.name;
+            const colorOptions = p.colors.map(c => `<option value="${c}">${c}</option>`).join('');
+
             const card = document.createElement('div');
             card.className = 'product-card';
             card.innerHTML = `
                 <div>
-                    <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/250';">
+                    <img src="${p.img}" alt="${translatedName}" onerror="this.src='https://via.placeholder.com/250';">
                     <div class="product-info">
-                        <div class="product-name">${p.name}</div>
+                        <div class="product-name">${translatedName}</div>
                         <div class="product-price">${p.price} MANAT</div>
                         <div class="product-controls">
                             <div class="control-group">
-                                <label>Reňki:</label>
-                                <select id="color-${p.id}">
-                                    ${p.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
-                                </select>
+                                <label data-i18n="color_label">Reňki:</label>
+                                <select id="color-${p.id}">${colorOptions}</select>
                             </div>
                             <div class="control-group">
-                                <label>Mukdary:</label>
+                                <label data-i18n="qty_label">Mukdary:</label>
                                 <div class="qty-group">
                                     <button class="qty-btn" type="button" onclick="changeQty(${p.id}, -1)">-</button>
                                     <input class="qty-input" type="number" id="qty-${p.id}" value="1" min="1">
@@ -346,7 +382,7 @@
                         </div>
                     </div>
                 </div>
-                <button class="btn-add-cart" onclick="addToCart(${p.id})">Sepete goş</button>
+                <button class="btn-add-cart" onclick="addToCart(${p.id})" data-i18n="add_to_cart">${translations[currentLang]['add_to_cart']}</button>
             `;
             grid.appendChild(card);
         });
@@ -444,10 +480,12 @@
             total += sum;
             totalCount += item.qty;
 
+            const translatedName = translations[currentLang][item.product.name] || item.product.name;
+
             container.innerHTML += `
                 <div class="cart-item">
                     <div>
-                        <b>${item.product.name}</b> (${item.color}) - ${item.qty} sany
+                        <b>${translatedName}</b> (${item.color}) - ${item.qty} sany
                     </div>
                     <div>${sum} MANAT</div>
                 </div>
@@ -458,7 +496,10 @@
         document.getElementById('cart-count').innerText = totalCount;
 
         let msg = `${translations[currentLang]['order_label']}\n`;
-        cart.forEach(i => { msg += `- ${i.product.name} (${i.color}): ${i.qty} sany\n`; });
+        cart.forEach(i => {
+            const translatedName = translations[currentLang][i.product.name] || i.product.name;
+            msg += `- ${translatedName} (${i.color}): ${i.qty} sany\n`; 
+        });
         msg += `${translations[currentLang]['total_label']} ${total} MANAT`;
 
         const encoded = encodeURIComponent(msg);
