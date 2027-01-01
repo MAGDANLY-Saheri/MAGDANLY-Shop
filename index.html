@@ -43,7 +43,7 @@
         .color-options { display: flex; gap: 8px; margin: 10px 0; }
         .color-dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
         .color-dot.active { border-color: #333; }
-        .add-btn { width: 100%; border: none; padding: 12px; border-radius: 8px; background: var(--secondary); color: var(--white); font-weight: bold; cursor: pointer; }
+        .add-btn { width: 100%; border: none; padding: 12px; border-radius: 8px; background: var(--secondary); color: var(--white); font-weight: bold; cursor: pointer; margin-top: 5px; }
 
         /* Bottom Nav */
         .bottom-nav { position: fixed; bottom: 0; width: 100%; background: var(--white); display: flex; justify-content: space-around; padding: 12px; border-top: 1px solid #ddd; }
@@ -108,8 +108,12 @@
             <h2 id="cartTitle">Sebet</h2>
             <div id="cartItems"></div>
             <h3 style="margin-top: 15px;">Jemi: <span id="cartTotal">0</span> TMT</h3>
-            <button class="add-btn" style="margin-top: 15px;" onclick="checkout()" id="checkoutBtn">Sargyt etmek</button>
-            <button class="add-btn" style="margin-top: 10px; background: #666;" onclick="closeCart()" id="closeBtn">Ýapmak</button>
+            
+            <!-- Messaging Integration Buttons -->
+            <button class="add-btn" style="background: #25D366;" onclick="sendOrder('whatsapp')">WhatsApp bilen ibermek</button>
+            <button class="add-btn" style="background: #0099ff;" onclick="sendOrder('imo')">IMO bilen ibermek</button>
+            
+            <button class="add-btn" style="background: #666;" onclick="closeCart()" id="closeBtn">Ýapmak</button>
         </div>
     </div>
 
@@ -127,11 +131,10 @@
                 navCart: "Sebet",
                 navProfile: "Profil",
                 cartTitle: "Sebet",
-                checkoutBtn: "Sargyt etmek",
                 closeBtn: "Ýapmak",
                 add: "Sebede goş",
                 added: "Sebede goşuldy!",
-                ordered: "Sargyt üstünlükli ýerine ýetirildi!"
+                color: "Reňk"
             },
             ru: {
                 bannerTitle: "BIO Замок",
@@ -145,11 +148,10 @@
                 navCart: "Корзина",
                 navProfile: "Профиль",
                 cartTitle: "Корзина",
-                checkoutBtn: "Оформить заказ",
                 closeBtn: "Закрыть",
                 add: "В корзину",
                 added: "Добавлено!",
-                ordered: "Заказ успешно оформлен!"
+                color: "Цвет"
             },
             tr: {
                 bannerTitle: "BIO Kilit",
@@ -163,11 +165,10 @@
                 navCart: "Sepet",
                 navProfile: "Profil",
                 cartTitle: "Sepet",
-                checkoutBtn: "Sipariş Ver",
                 closeBtn: "Kapat",
                 add: "Sepete Ekle",
                 added: "Sepete Eklendi!",
-                ordered: "Sipariş başarıyla alındı!"
+                color: "Renk"
             }
         };
 
@@ -197,7 +198,6 @@
             document.getElementById('navCart').innerText = t.navCart;
             document.getElementById('navProfile').innerText = t.navProfile;
             document.getElementById('cartTitle').innerText = t.cartTitle;
-            document.getElementById('checkoutBtn').innerText = t.checkoutBtn;
             document.getElementById('closeBtn').innerText = t.closeBtn;
             
             renderProducts(activeCategory);
@@ -303,6 +303,33 @@
             }
         }
 
+        function sendOrder(app) {
+            if (cart.length === 0) {
+                alert("Sebediňiz boş!");
+                return;
+            }
+
+            let text = "Salam! Täze sargyt bar:\n\n";
+            cart.forEach(item => {
+                text += `• ${item.name}\n  Reňk: ${item.color} | Sany: ${item.qty} | Bahasy: ${item.price * item.qty} TMT\n`;
+            });
+            text += `\nJemi: ${document.getElementById('cartTotal').innerText} TMT`;
+
+            const encoded = encodeURIComponent(text);
+            const phone = "99364535381";
+
+            if (app === 'whatsapp') {
+                window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+            } else if (app === 'imo') {
+                window.open(`imo://send?phone=${phone}&text=${encoded}`, '_blank');
+            }
+
+            // Optional: reset cart after sending
+            cart = [];
+            updateCartUI();
+            closeCart();
+        }
+
         function openImage(src) {
             document.getElementById('overlayImg').src = src;
             document.getElementById('imageOverlay').style.display = 'flex';
@@ -318,13 +345,6 @@
 
         function openCategories() {
             window.scrollTo({ top: 400, behavior: 'smooth' });
-        }
-
-        function checkout() {
-            alert(translations[currentLang].ordered);
-            cart = [];
-            updateCartUI();
-            closeCart();
         }
 
         // Initialize
