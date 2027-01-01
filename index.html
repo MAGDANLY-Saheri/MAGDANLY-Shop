@@ -1,76 +1,93 @@
 <!DOCTYPE html>
-<html lang="tk">
+<html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞAHER - Onlayn shop</title>
+    <title>MAGDANLY ŞAHER - Onlayn Shop</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
-        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f8f9fa; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { display: flex; flex-direction: column; min-height: 100vh; background-color: #f4f6f8; color: #333; }
         
         /* Header */
-        header { background-color: #222; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
-        .logo { font-size: 24px; font-weight: bold; }
-        .header-actions { display: flex; gap: 15px; align-items: center; }
+        header { background: #1a1a1a; color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .logo { font-size: 28px; font-weight: bold; letter-spacing: 1px; color: #ff9900; }
+        .header-actions { display: flex; gap: 20px; align-items: center; }
         
-        /* Dil Seçici */
-        .lang-select { background: #333; color: white; border: 1px solid #555; padding: 8px 12px; border-radius: 4px; cursor: pointer; outline: none; }
-        .lang-select option { background: #222; }
+        /* Dil Seçici (Yuvarlak Dünya İkonlu) */
+        .lang-container { position: relative; display: flex; align-items: center; background: #333; border-radius: 50px; padding: 5px 15px; border: 1px solid #555; }
+        .lang-icon { font-size: 18px; margin-right: 8px; }
+        .lang-select { background: transparent; color: white; border: none; padding: 5px; cursor: pointer; outline: none; font-size: 14px; font-weight: bold; }
+        .lang-select option { background: #1a1a1a; color: white; padding: 10px; }
 
-        .btn { padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .btn-auth { background-color: #444; color: white; }
-        .btn-auth:hover { background-color: #666; }
-        .btn-cart { background-color: #28a745; color: white; }
-        .btn-cart:hover { background-color: #218838; }
-        .btn-sidebar { background-color: #333; color: white; padding: 10px; margin: 20px 20px 0; width: 250px; text-align: left; }
-
-        .main-container { display: flex; flex: 1; padding: 20px; gap: 20px; }
+        .btn { padding: 12px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 14px; }
+        .btn-auth { background-color: #ff9900; color: #1a1a1a; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .btn-auth:hover { background-color: #e68a00; transform: translateY(-2px); }
+        .btn-cart { background-color: #28a745; color: white; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        .btn-cart:hover { background-color: #218838; transform: translateY(-2px); }
         
-        /* Sidebar (Categories) */
-        .sidebar { width: 280px; display: none; flex-direction: column; gap: 10px; }
+        .btn-sidebar { background-color: #222; color: white; padding: 15px 25px; margin: 30px auto 10px 40px; border-radius: 8px; width: fit-content; text-align: left; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+
+        .main-container { display: flex; flex: 1; padding: 20px 40px; gap: 40px; }
+        
+        /* Sidebar (Kategoriler) */
+        .sidebar { width: 300px; display: none; flex-direction: column; gap: 15px; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); height: fit-content; }
         .sidebar.active { display: flex; }
-        .sidebar-title { font-size: 18px; margin-bottom: 5px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; background: #e9ecef; padding: 10px; border-radius: 4px; }
+        .sidebar-title { font-size: 20px; margin-bottom: 5px; font-weight: bold; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 10px; background: #f8f9fa; border-radius: 8px; transition: 0.2s; }
+        .sidebar-title:hover { background: #eee; }
         
         .category-tree { list-style: none; padding: 0 0 0 20px; display: none; overflow: hidden; transition: max-height 0.3s ease; }
         .category-tree.open { display: block; }
-        .category-tree li { padding: 8px 0; cursor: pointer; color: #495057; }
-        .category-tree li:hover { color: #007bff; text-decoration: underline; }
+        .category-tree li { padding: 10px 0; cursor: pointer; color: #555; transition: 0.2s; font-size: 15px; }
+        .category-tree li:hover { color: #007bff; padding-left: 5px; }
 
         /* Products Grid */
-        .products-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; align-content: start; }
-        .product-card { background: white; border: 1px solid #dee2e6; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        .product-card img { width: 100%; height: 250px; object-fit: cover; border-radius: 4px; }
-        .product-info { margin-top: 10px; }
-        .product-name { font-size: 20px; font-weight: bold; margin-bottom: 5px; }
-        .product-price { font-size: 18px; color: #dc3545; font-weight: bold; margin-bottom: 15px; }
+        .products-grid { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px; align-content: start; }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.06); transition: 0.3s; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .product-card img { width: 100%; height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #eee; }
+        .product-info { margin-top: 15px; }
+        .product-name { font-size: 22px; font-weight: bold; margin-bottom: 8px; color: #222; }
+        .product-price { font-size: 20px; color: #e63946; font-weight: bold; margin-bottom: 20px; }
         
         /* Controls */
-        .product-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
-        .control-group { display: flex; flex-direction: column; gap: 4px; }
-        .control-group label { font-size: 14px; color: #6c757d; }
-        .control-group select { padding: 8px; border: 1px solid #ced4da; border-radius: 4px; }
+        .product-controls { display: flex; flex-direction: column; gap: 15px; margin-bottom: 20px; }
+        .control-group { display: flex; flex-direction: column; gap: 6px; }
+        .control-group label { font-size: 14px; color: #777; font-weight: bold; }
+        .control-group select { padding: 10px; border: 1px solid #ddd; border-radius: 8px; background: #fff5e6; cursor: pointer; font-size: 15px; }
         
-        .qty-group { display: flex; align-items: center; border: 1px solid #ced4da; border-radius: 4px; overflow: hidden; width: 140px; }
-        .qty-btn { width: 40px; padding: 10px; border: none; background: #e9ecef; cursor: pointer; text-align: center; }
-        .qty-input { width: 60px; text-align: center; border: none; outline: none; padding: 10px 0; }
+        .qty-group { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; width: 150px; background: white; }
+        .qty-btn { width: 45px; padding: 12px; border: none; background: #eee; cursor: pointer; text-align: center; font-weight: bold; font-size: 16px; transition: 0.2s; }
+        .qty-btn:hover { background: #ddd; }
+        .qty-input { width: 60px; text-align: center; border: none; outline: none; padding: 10px 0; font-size: 16px; font-weight: bold; }
         
-        .btn-add-cart { background-color: #007bff; color: white; padding: 12px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; }
-        .btn-add-cart:hover { background-color: #0056b3; }
+        .btn-add-cart { background-color: #ff9900; color: white; padding: 15px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.3s; box-shadow: 0 4px 10px rgba(255,153,0,0.3); width: 100%; }
+        .btn-add-cart:hover { background-color: #e68a00; transform: scale(1.02); }
 
         /* Modals */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; }
-        .modal-content { background: white; padding: 30px; border-radius: 8px; width: 100%; max-width: 400px; position: relative; }
-        .close-modal { position: absolute; top: 15px; right: 15px; cursor: pointer; font-size: 20px; border: none; background: none; }
-        .form-group { margin-bottom: 15px; }
-        .form-group label { display: block; margin-bottom: 5px; }
-        .form-group input { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; }
-        .switch-auth { margin-top: 10px; font-size: 14px; text-align: center; cursor: pointer; color: #007bff; }
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+        .modal-content { background: white; padding: 40px; border-radius: 20px; width: 100%; max-width: 500px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        .close-modal { position: absolute; top: 20px; right: 20px; cursor: pointer; font-size: 24px; border: none; background: none; color: #999; }
+        .close-modal:hover { color: #333; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #555; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; outline: none; }
+        .form-group input:focus { border-color: #ff9900; }
+        .switch-auth { margin-top: 15px; font-size: 14px; text-align: center; cursor: pointer; color: #007bff; text-decoration: underline; }
         
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #dee2e6; }
-        .cart-actions { display: flex; gap: 20px; margin-top: 20px; }
-        .btn-order { flex: 1; padding: 12px; border: none; border-radius: 4px; color: white; text-align: center; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 5px; font-weight: bold; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .cart-actions { display: flex; gap: 15px; margin-top: 30px; }
+        .btn-order { flex: 1; padding: 15px; border: none; border-radius: 50px; color: white; text-align: center; text-decoration: none; display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: bold; font-size: 16px; transition: 0.3s; }
         .whatsapp { background-color: #25d366; }
+        .whatsapp:hover { background-color: #1ebe5d; }
         .imo { background-color: #0088cc; }
+        .imo:hover { background-color: #0077b3; }
+        
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; }
+            .main-container { flex-direction: column; padding: 15px; }
+            .sidebar { width: 100%; }
+            .products-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -78,12 +95,15 @@
 <header>
     <div class="logo">MAGDANLY ŞAHER</div>
     
-    <!-- Dil Seçim Kutusu -->
-    <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
-        <option value="tk">🇹🇲 Türkmençe</option>
-        <option value="ru">🇷🇺 Русский</option>
-        <option value="tr">🇹🇷 Türkçe</option>
-    </select>
+    <!-- Dil Seçimi (Dünya İkonu İle) -->
+    <div class="lang-container">
+        <span class="lang-icon">🌐</span>
+        <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
+            <option value="tk">Türkmençe</option>
+            <option value="ru">Русский</option>
+            <option value="tr">Türkçe</option>
+        </select>
+    </div>
 
     <div class="header-actions">
         <div id="user-area">
@@ -112,17 +132,17 @@
             <li onclick="filterProducts('Erkek deri')">Deri sumkalar</li>
             <li onclick="filterProducts('Erkek rýukzak')">Rýukzaklar</li>
         </ul>
-        <button class="btn btn-auth" style="margin-top:20px;" onclick="filterProducts('all')"><span data-i18n="show_all">Ählisini görkez</span></button>
+        <button class="btn btn-sidebar" style="margin: 20px auto 0 auto; width: 100%; text-align: center; background: #eee; color: #333;" onclick="filterProducts('all')"><span data-i18n="show_all">Ählisini görkez</span></button>
     </aside>
 
     <main class="products-grid" id="products-grid"></main>
 </div>
 
-<!-- Auth Modal -->
+<!-- Auth Modal (Kayıt/Giriş) -->
 <div class="modal" id="auth-modal">
     <div class="modal-content">
         <button class="close-modal" onclick="closeAuthModal()">✕</button>
-        <h2 id="auth-title" data-i18n="auth_title_login">Hasaba gir</h2>
+        <h2 id="auth-title" data-i18n="auth_title_login" style="margin-bottom: 20px;">Hasaba gir</h2>
         <form id="auth-form" onsubmit="handleAuth(event)">
             <div class="form-group" id="name-group" style="display:none;">
                 <label data-i18n="lbl_name">Adyňyz</label>
@@ -146,11 +166,10 @@
 <div class="modal" id="cart-modal">
     <div class="modal-content" style="max-width: 600px;">
         <button class="close-modal" onclick="closeCartModal()">✕</button>
-        <h2 data-i18n="cart_title">Sebediňiz</h2>
+        <h2 data-i18n="cart_title" style="margin-bottom: 20px;">Sebediňiz</h2>
         <div id="cart-items" style="max-height: 400px; overflow-y: auto;"></div>
-        <h3 style="margin-top: 15px;"><span data-i18n="cart_total">Jemi</span>: <span id="cart-total">0</span> MANAT</h3>
+        <h3 style="margin-top: 25px; border-top: 1px solid #ddd; padding-top: 15px;"><span data-i18n="cart_total">Jemi</span>: <span id="cart-total">0</span> MANAT</h3>
         <div class="cart-actions">
-            <!-- Order Buttons -->
             <a href="#" class="btn-order whatsapp" id="wa-link" target="_blank" data-i18n="btn_wa">WhatsApp</a>
             <a href="#" class="btn-order imo" id="imo-link" target="_blank" data-i18n="btn_imo">IMO</a>
         </div>
@@ -158,7 +177,6 @@
 </div>
 
 <script>
-    // Dil Kütüphanesi
     const translations = {
         tk: {
             auth_btn: "Hasaba gir / Hasap aç",
@@ -253,21 +271,18 @@
         document.querySelectorAll('[data-i18n]').forEach(element => {
             const key = element.getAttribute('data-i18n');
             if (translations[lang] && translations[lang][key]) {
-                // Özel durumlar için içerik koruma (örneğin sepet sayısı)
                 if (element.id === 'cart-count') return;
                 element.innerText = translations[lang][key];
             }
         });
         
-        // Modal içerisindeki dinamik butonlar için
         if (!isLoginMode) {
              document.getElementById('auth-submit-btn').innerText = translations[lang]['btn_register'];
         }
 
-        updateCartUI(); // Sipariş mesajlarını yeni dile göre güncelle
+        updateCartUI();
     }
 
-    // Ürün Veritabanı
     const products = [
         { id: 1, name: 'Deri Sumka', category: 'Kiçi boý', price: 240, img: '1794670010007.png', colors: ['Gara', 'Ak', 'Gyzyl'] },
         { id: 2, name: 'Kiçi Sumka', category: 'Kiçi boý', price: 240, img: '1794670014070.png', colors: ['Gara', 'Ak', 'Goňur'] },
@@ -286,7 +301,7 @@
             updateUserUI();
         }
         renderProducts('all');
-        changeLanguage('tk'); // Başlangıç dili
+        changeLanguage('tk');
     }
 
     function toggleSidebar() {
@@ -350,7 +365,6 @@
         document.getElementById('sidebar').classList.remove('active');
     }
 
-    // Auth Actions
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
         document.getElementById('auth-title').innerText = isLoginMode ? translations[currentLang]['auth_title_login'] : translations[currentLang]['auth_title_register'];
@@ -405,7 +419,6 @@
         updateUserUI();
     }
 
-    // Cart Management
     function addToCart(productId) {
         const product = products.find(p => p.id === productId);
         const color = document.getElementById(`color-${productId}`).value;
@@ -444,7 +457,6 @@
         document.getElementById('cart-total').innerText = total;
         document.getElementById('cart-count').innerText = totalCount;
 
-        // Seçilen dile göre sipariş metni oluşturma
         let msg = `${translations[currentLang]['order_label']}\n`;
         cart.forEach(i => { msg += `- ${i.product.name} (${i.color}): ${i.qty} sany\n`; });
         msg += `${translations[currentLang]['total_label']} ${total} MANAT`;
