@@ -1,214 +1,346 @@
 <!DOCTYPE html>
 <html lang="tk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAGDANLY ŞAHER - Onlayn shop</title>
-<style>
-* { box-sizing: border-box; }
-body { display: flex; min-height: 100vh; background-color: #f9f9f9; flex-direction: column; }
-header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
-.logo { font-size: 20px; font-weight: bold; color: #333; }
-.cart-summary { font-size: 16px; font-weight: bold; color: #333; }
-.main-container { display: flex; flex: 1; }
-.sidebar { width: 250px; background: #fff; border-right: 1px solid #ddd; padding: 20px; }
-.sidebar h2 { font-size: 18px; margin-bottom: 15px; color: #333; cursor: pointer; }
-.sidebar h2::after { content: ' v'; transition: transform 0.3s; }
-.sidebar h2.collapsed::after { transform: rotate(-90deg); }
-.sidebar ul { list-style: none; margin-bottom: 20px; overflow: hidden; transition: max-height 0.3s ease-out; }
-.sidebar a { text-decoration: none; color: #333; font-size: 16px; margin-bottom: 10px; display: block; }
-.sidebar a:hover { color: #007bff; }
-.product-grid { display: flex; flex-wrap: wrap; padding: 20px; flex: 1; }
-.product-card { background: #fff; border: 1px solid #ddd; padding: 15px; margin-bottom: 15px; cursor: pointer; width: calc(50% - 15px); }
-.product-card img { max-width: 100%; height: auto; }
-.product-card h3 { font-size: 18px; color: #333; margin: 10px 0; }
-.product-card .price { font-size: 16px; color: red; font-weight: bold; }
-.cart-options { display: none; margin-top: 10px; border-top: 1px solid #eee; padding-top: 10px; }
-.cart-options.active { display: block; }
-.color-quantity { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; }
-.quantity-controls { display: flex; align-items: center; }
-.quantity-controls input { width: 30px; text-align: center; }
-.confirm-btn { background: #28a745; color: #fff; border: none; padding: 10px; width: 100%; margin-top: 10px; cursor: pointer; }
-.cart-section { width: 300px; background: #fff; border-left: 1px solid #ddd; padding: 20px; position: sticky; top: 70px; height: calc(100vh - 70px); overflow-y: auto; }
-.cart-section h2 { font-size: 20px; margin-bottom: 15px; }
-.cart-items { list-style: none; padding: 0; }
-.cart-items li { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-.remove-btn { background: #dc3545; color: #fff; border: none; padding: 5px 10px; cursor: pointer; margin-left: 10px; }
-.order-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-.order-btn { padding: 15px; color: white; border: none; text-align: center; text-decoration: none; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.whatsapp-btn { background-color: #25d366; }
-.imo-btn { background-color: #0088cc; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAGDANLY ŞAHER - Onlayn shop</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .cart-btn {
+            background-color: #ff9900;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .main-container {
+            display: flex;
+            flex: 1;
+        }
+        aside {
+            width: 200px;
+            background-color: #f4f4f4;
+            padding: 1rem;
+        }
+        aside h3 {
+            margin-bottom: 1rem;
+        }
+        aside ul {
+            list-style: none;
+        }
+        aside li {
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 4px;
+        }
+        aside li:hover {
+            background-color: #e0e0e0;
+        }
+        .products-section {
+            flex: 1;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            align-content: start;
+        }
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .product-info h4 {
+            margin-bottom: 0.5rem;
+        }
+        .product-info p {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        .options-group {
+            margin-bottom: 1rem;
+        }
+        .options-group label {
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+        .options-group select,.options-group input {
+            width: 100%;
+            padding: 0.5rem;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .add-to-cart-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        #cart-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #eee;
+            padding: 0.5rem 0;
+        }
+        .remove-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.25rem 0.5px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .order-btns {
+            margin-top: 1rem;
+            display: flex;
+            gap: 10px;
+        }
+        .order-btn {
+            flex: 1;
+            padding: 0.75rem;
+            text-align: center;
+            text-decoration: none;
+            color: white;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+        }
+        .imo-btn {
+            background-color: #0088cc;
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <div class="logo">MAGDANLY ŞAHER - Onlayn shop</div>
-    <div id="header-cart" class="cart-summary">Jemi: 0 Manat</div>
-</header>
+    <header>
+        <div class="logo">MAGDANLY ŞAHER</div>
+        <button class="cart-btn" onclick="openCart()">Sepete gir (<span id="cart-count">0</span>)</button>
+    </header>
 
-<div class="main-container">
-    <aside class="sidebar">
-        <h2 onclick="toggleSidebar()">Sumkalaryň kategoriyasy</h2>
-        <ul id="category-list">
-            <li><a href="#" onclick="filterProducts('all')">Ählisi</a></li>
-            <li><a href="#" onclick="filterProducts('kici')">Kiçi boý</a></li>
-            <li><a href="#" onclick="filterProducts('orta')">Orta boý</a></li>
-            <li><a href="#" onclick="filterProducts('uly')">Uly boý</a></li>
-        </ul>
-    </aside>
+    <div class="main-container">
+        <aside>
+            <h3>Sumkalaryň kategoriýasy</h3>
+            <ul>
+                <li onclick="filterProducts('all')">Hemmesi</li>
+                <li onclick="filterProducts('Kiçi boý')">Kiçi boý</li>
+                <li onclick="filterProducts('Orta boý')">Orta boý</li>
+                <li onclick="filterProducts('Uly boý')">Uly boý</li>
+                <li onclick="filterProducts('Stil')">Stil</li>
+            </ul>
+        </aside>
 
-    <main class="product-grid" id="product-grid">
-        <!-- Ürünler -->
-        <div class="product-card" data-category="kici" onclick="toggleOptions(this)">
-            <img src="1794670010007.png" alt="Deri Sumka">
-            <h3>Deri Sumka</h3>
-            <div class="price">240 Manat</div>
-            <div class="cart-options" onclick="event.stopPropagation()">
-                <div class="color-quantity">
-                    <span>Gara</span>
-                    <div class="quantity-controls">
-                        <button type="button" onclick="changeQuantity(this, -1)">-</button>
-                        <input type="number" value="0" readonly>
-                        <button type="button" onclick="changeQuantity(this, 1)">+</button>
+        <main class="products-section" id="products-grid">
+            <!-- Products will be dynamically added here -->
+        </main>
+    </div>
+
+    <div id="cart-modal">
+        <div class="modal-content">
+            <h3>Sebet</h3>
+            <div id="cart-items-container"></div>
+            <p>Jemi: <span id="cart-total">0</span> manat</p>
+            <div class="order-btns">
+                <a href="#" class="order-btn whatsapp-btn" id="whatsapp-order" target="_blank">WhatsApp</a>
+                <a href="#" class="order-btn imo-btn" id="imo-order" target="_blank">IMO</a>
+            </div>
+            <button onclick="closeCart()" style="margin-top: 1rem;">Ýap</button>
+        </div>
+    </div>
+
+    <script>
+        const products = [
+            { id: 1, name: "Kiçi sumka", category: "Kiçi boý", price: 240, image: "https://via.placeholder.com/250", colors: ["Gara", "Ak", "Gyzyl"] },
+            { id: 2, name: "Orta sumka", category: "Orta boý", price: 240, image: "https://via.placeholder.com/250", colors: ["Gara", "Melewşe", "Gök"] },
+            { id: 3, name: "Uly sumka", category: "Uly boý", price: 240, image: "https://via.placeholder.com/250", colors: ["Gara", "Goňur"] },
+            { id: 4, name: "Stil sumka", category: "Stil", price: 240, image: "https://via.placeholder.com/250", colors: ["Gara", "Altyn", "Kümüş"] }
+        ];
+
+        let cart = [];
+
+        function renderProducts(category = 'all') {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+            
+            const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+            
+            filtered.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div>
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-info">
+                            <h4>${product.name}</h4>
+                            <p>${product.price} TMT</p>
+                            <div class="options-group">
+                                <label>Reňki:</label>
+                                <select id="color-${product.id}">
+                                    ${product.colors.map(c => `<option value="${c}">${c}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="options-group">
+                                <label>Mukdary:</label>
+                                <input type="number" id="qty-${product.id}" value="1" min="1">
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <!-- Diğer renkler eklenebilir -->
-                <button type="button" class="confirm-btn" onclick="addToCart(this, 'Deri Sumka', 240)">Tassyklamak</button>
-            </div>
-        </div>
-        <!-- Diğer ürünler aynı yapıda eklenebilir -->
-    </main>
-
-    <section class="cart-section">
-        <h2>Sebet</h2>
-        <ul id="cart-items" class="cart-items">
-            <li>Sebet boş</li>
-        </ul>
-        <div id="total-price">Jemi: 0 Manat</div>
-        <div class="order-buttons">
-            <a href="#" id="whatsapp-link" class="order-btn whatsapp-btn" style="display:none;">WhatsApp arkaly sargyt et</a>
-            <a href="#" id="imo-link" class="order-btn imo-btn" style="display:none;">Imo arkaly sargyt et</a>
-        </div>
-    </section>
-</div>
-
-<script>
-let cart = [];
-
-function toggleSidebar() {
-    const list = document.getElementById('category-list');
-    const h2 = document.querySelector('.sidebar h2');
-    list.style.maxHeight = list.style.maxHeight ? null : list.scrollHeight + 'px';
-    h2.classList.toggle('collapsed');
-}
-
-function filterProducts(category) {
-    const cards = document.querySelectorAll('.product-card');
-    cards.forEach(card => {
-        if (category === 'all' || card.dataset.category === category) {
-            card.style.display = 'block';
-        } else {
-            card.style.display = 'none';
+                    <button class="add-to-cart-btn" onclick="addToCart(${product.id})">Sepete goş</button>
+                `;
+                grid.appendChild(card);
+            });
         }
-    });
-}
 
-function toggleOptions(card) {
-    const options = card.querySelector('.cart-options');
-    options.classList.toggle('active');
-}
+        function filterProducts(category) {
+            renderProducts(category);
+        }
 
-function changeQuantity(button, delta) {
-    const input = button.parentElement.querySelector('input');
-    let value = parseInt(input.value) + delta;
-    if (value < 0) value = 0;
-    input.value = value;
-}
-
-function addToCart(button, productName, price) {
-    const options = button.parentElement;
-    const colorQuantities = options.querySelectorAll('.color-quantity');
-
-    colorQuantities.forEach( cq => {
-        const color = cq.querySelector('span').textContent;
-        const quantity = parseInt(cq.querySelector('input').value);
-
-        if (quantity > 0) {
-            const existingItem = cart.find(item => item.name === productName && item.color === color);
-            if (existingItem) {
-                existingItem.quantity += quantity;
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const color = document.getElementById(`color-${productId}`).value;
+            const qty = parseInt(document.getElementById(`qty-${productId}`).value);
+            
+            const cartItem = cart.find(item => item.id === productId && item.color === color);
+            
+            if (cartItem) {
+                cartItem.qty += qty;
             } else {
-                cart.push({ name: productName, color: color, quantity: quantity, price: price });
+                cart.push({ ...product, color, qty });
             }
-             cq.querySelector('input').value = 0;
+            
+            updateCartUI();
         }
-    });
 
-    updateCartUI();
-}
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            
+            let total = 0;
+            let count = 0;
+            
+            cart.forEach((item, index) => {
+                total += item.price * item.qty;
+                count += item.qty;
+                
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cart-item';
+                itemDiv.innerHTML = `
+                    <div>
+                        <strong>${item.name}</strong> (${item.color}) - ${item.qty} sany
+                    </div>
+                    <div>
+                        ${item.price * item.qty} TMT
+                        <button class="remove-btn" onclick="removeFromCart(${index})">X</button>
+                    </div>
+                `;
+                container.appendChild(itemDiv);
+            });
+            
+            document.getElementById('cart-total').innerText = total;
+            document.getElementById('cart-count').innerText = count;
+            
+            updateOrderLinks(total);
+        }
 
-function updateCartUI() {
-    const cartList = document.getElementById('cart-items');
-    const headerCart = document.getElementById('header-cart');
-    const totalPriceEl = document.getElementById('total-price');
-    cartList.innerHTML = '';
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
 
-    let total = 0;
+        function openCart() {
+            document.getElementById('cart-modal').style.display = 'flex';
+        }
 
-    cart.forEach((item, index) => {
-        let itemTotal = item.quantity * item.price;
-        total += itemTotal;
+        function closeCart() {
+            document.getElementById('cart-modal').style.display = 'none';
+        }
 
-        const li = document.createElement('li');
-        li.innerHTML = `
-            <div>
-                <strong>${item.name} - ${item.color}</strong><br>
-                Sany: ${item.quantity} x ${item.price} Manat = ${itemTotal} Manat
-            </div>
-            <button class="remove-btn" onclick="removeFromCart(${index})">Poz</button>
-        `;
-        cartList.appendChild(li);
-    });
+        function updateOrderLinks(total) {
+            let message = "Salam, men şulary sargaýaryn:\n";
+            cart.forEach(item => {
+                message += `- ${item.name} (${item.color}): ${item.qty} sany\n`;
+            });
+            message += `Jemi baha: ${total} TMT`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            const phone = "99364535381";
+            
+            document.getElementById('whatsapp-order').href = `https://wa.me/${phone}?text=${encodedMessage}`;
+            document.getElementById('imo-order').href = `imo://send?tel=${phone}&text=${encodedMessage}`;
+        }
 
-    if (cart.length === 0) {
-        cartList.innerHTML = '<li>Sebet boş</li>';
-    }
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('cart-modal')) {
+                closeCart();
+            }
+        }
 
-    totalPriceEl.textContent = 'Jemi: ' + total + ' Manat';
-    headerCart.textContent = 'Jemi: ' + total + ' Manat';
-
-    updateOrderButtons(total);
-}
-
-function removeFromCart(index) {
-    cart.splice(index, 1);
-    updateCartUI();
-}
-
-function updateOrderButtons(total) {
-    const whatsappLink = document.getElementById('whatsapp-link');
-    const imoLink = document.getElementById('imo-link');
-
-    if (cart.length > 0) {
-        let message = 'Salam, aşakdaky önümleri sargyt etmek isleýärin:\n';
-        cart.forEach(item => {
-            message += `- ${item.name} (${item.color}): ${item.quantity} sany\n`;
-        });
-        message += '\nJemi baha: ' + total + ' Manat';
-
-        const encodedMessage = encodeURIComponent(message);
-        whatsappLink.href = 'https://wa.me/99364535381?text=' + encodedMessage;
-        imoLink.href = 'imgo://chat?phone=99364535381&text=' + encodedMessage;
-
-        whatsappLink.style.display = 'flex';
-        imoLink.style.display = 'flex';
-    } else {
-        whatsappLink.style.display = 'none';
-        imoLink.style.display = 'none';
-    }  
-}
-</script>
-
+        renderProducts();
+    </script>
 </body>
 </html>
