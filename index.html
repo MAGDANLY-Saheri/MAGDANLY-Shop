@@ -1,22 +1,99 @@
-<!DOCTYPEhtml>
+<!DOCTYPE html>
 <html lang="tk">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ŞÄHER-ONLONE SHOP</title>
+    <title>MAGDANLY ŞÄHER-SHOP</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 20px; padding: 0; background-color: #f9f9f9; }
-        h1 { text-align: center; color: #333; }
-        .product-container { max-width: 400px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .product img { width: 100%; height: auto; display: block; border-radius: 4px; }
-        .thumbnails { display: flex; gap: 10px; margin-top: 10px; overflow-x: auto; }
-        .thumbnails img { width: 60px; height: 60px; object-fit: cover; cursor: pointer; border: 1px solid #ddd; }
-        .thumbnails img.active { border-color: #007bff; }
-        .product-info { margin-top: 20px; }
-        .color-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-        .color-row button { width: 30px; height: 30px; cursor: pointer; }
-        .color-row input { width: 40px; text-align: center; }
-        button#add-to-cart { width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 28px;
+        }
+        .product-container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .product-container img#main-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 4px;
+        }
+        .thumbnails {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            overflow-x: auto;
+        }
+        .thumbnails img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .thumbnails img.active {
+            border-color: #007bff;
+        }
+        .product-info {
+            margin-top: 20px;
+        }
+        .product-info h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #222;
+        }
+        .product-info p {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        .color-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+        .color-row button {
+            width: 35px;
+            height: 35px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+        .color-row input {
+            width: 45px;
+            text-align: center;
+            font-size: 18px;
+        }
+        .product-info h3 {
+            font-size: 22px;
+            margin-top: 20px;
+            margin-bottom: 15px;
+        }
+        button#add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
@@ -33,7 +110,7 @@
         </div>
 
         <div class="product-info">
-            <h2>Orta ölçekdäki sumkalar</h2>
+            <h2>orta ölçekdäki sumkalar</h2>
             <p>Bahasy: <span id="price">175</span> Manat</p>
 
             <div class="color-row">
@@ -96,7 +173,13 @@
         }
 
         function addToCart() {
-            alert("Sepete goşuldy!");
+            const totalQty = quantities.gara + quantities.mele + quantities.gonur + quantities.cal;
+            if (totalQty === 0) {
+                alert("Haýyş edýäris, azyndan bir sany önüm saýlaň.");
+                return;
+            }
+            const totalPrice = totalQty * unitPrice;
+            alert(`Jemi ${totalPrice} Manatlyk haryt sepe goşuldy!`);
         }
     </script>
 </body>
