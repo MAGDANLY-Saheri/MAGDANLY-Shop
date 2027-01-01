@@ -3,111 +3,195 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MAGDANLY ŞÄHER - Online Shop</title>
+<title>MAGDANLY ŞAHER - Onlayn shop</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-  body { display: flex; min-height: 100vh; background-color: #f9f9f9; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+body { display: flex; min-height: 100vh; background-color: #f9f9f9; flex-direction: column; }
 
-  /* Sol Menü (Masaüstü) */
-  .sidebar { width: 250px; background: #fff; border-right: 1px solid #ddd; padding: 20px; display: flex; flex-direction: column; }
-  .sidebar h2 { font-size: 18px; margin-bottom: 20px; color: #333; }
-  .sidebar ul { list-style: none; }
-  .sidebar li { margin-bottom: 15px; }
-  .sidebar a { text-decoration: none; color: #555; font-size: 16px; transition: color 0.3s; }
-  .sidebar a:hover { color: #007bff; }
+/* Header */
+header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; }
+.logo { font-size: 20px; font-weight: bold; color: #333; }
+.cart-summary { font-size: 16px; font-weight: bold; color: #333; }
 
-  /* İçerik Alanı */
-  .main-content { flex: 1; padding: 40px; }
-  
-  /* Ürün Kartı */
-  .product-card { background: #fff; border: 1px solid #ddd; border-radius: 8px; width: 320px; padding: 20px; text-align: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-  .product-card img { width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px; }
-  .product-title { font-size: 18px; margin-bottom: 10px; color: #222; }
-  .product-price { font-size: 20px; font-weight: bold; color: #d9534f; margin-bottom: 15px; }
+/* Main layout */
+.main-container { display: flex; flex: 1; }
 
-  /* Sepete Ekle Butonu */
-  .add-to-cart-btn { background: #007bff; color: #fff; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; transition: background 0.3s; }
-  .add-to-cart-btn:hover { background: #0056b3; }
+/* Sidebar Navigation */
+.sidebar { width: 250px; background: #fff; border-right: 1px solid #ddd; padding: 20px; }
+.sidebar h2 { font-size: 18px; margin-bottom: 15px; color: #333; cursor: pointer; display: flex; justify-content: space-between; }
+.sidebar h2::after { content: '▾'; transition: transform 0.3s; }
+.sidebar h2.collapsed::after { transform: rotate(-90deg); }
+.sidebar ul { list-style: none; margin-bottom: 20px; overflow: hidden; max-height: 1000px; transition: max-height 0.3s ease-out; }
+.sidebar ul.collapsed { max-height: 0; }
+.sidebar li { margin-bottom: 10px; }
+.sidebar a { text-decoration: none; color: #555; font-size: 16px; display: block; padding: 5px; border-radius: 4px; }
+.sidebar a:hover { color: #007bff; background: #f0f0f0; }
 
-  /* Gelişmiş Seçenekler */
-  .cart-options { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; text-align: left; }
-  .cart-options.active { display: block; }
-  .option-group { margin-bottom: 10px; }
-  .option-group label { display: block; font-size: 13px; color: #666; margin-bottom: 5px; }
-  .color-swatches { display: flex; gap: 10px; margin-bottom: 15px; }
-  .color-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
-  .color-swatch.active { border-color: #333; transform: scale(1.1); }
-  .option-group input { width: 60px; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+/* Product Grid */
+.product-grid { flex: 1; padding: 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.product-card { background: #fff; border: 1px solid #ddd; padding: 20px; width: calc(33.33% - 20px); border-radius: 8px; text-align: center; }
+.product-card img { max-width: 100%; height: auto; border-radius: 4px; margin-bottom: 15px; }
+.product-title { font-size: 20px; color: #222; margin-bottom: 10px; }
+.product-price { font-size: 24px; color: #e74c3c; margin-bottom: 15px; font-weight: bold; }
+.add-to-cart-btn { background: #007bff; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; }
 
-  /* Mobil Uyumluluk */
-  @media (max-width: 768px) {
-    body { flex-direction: column; }
-    .sidebar { width: 100%; height: auto; border-right: none; border-bottom: 1px solid #ddd; }
-  }
+/* Cart Options */
+.cart-options { margin-top: 15px; text-align: left; display: none; }
+.cart-options.active { display: block; }
+.option-group { margin-bottom: 10px; }
+.option-group label { display: block; margin-bottom: 5px; color: #555; }
+.color-swatches { display: flex; gap: 10px; }
+.color-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
+.color-swatch.active { border-color: #000; }
+.qty-input { width: 60px; padding: 5px; font-size: 16px; }
+.confirm-btn { background: #28a745; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; }
+
+/* Cart Drawer/Section */
+.cart-section { width: 300px; background: #fff; border-left: 1px solid #ddd; padding: 20px; }
+.cart-section h2 { font-size: 18px; margin-bottom: 15px; color: #333; }
+.cart-items { list-style: none; margin-bottom: 20px; }
+.cart-item { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; font-size: 14px; }
+.cart-total { font-size: 18px; font-weight: bold; color: #333; border-top: 2px solid #ddd; padding-top: 10px; }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .main-container { flex-direction: column; }
+  .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #ddd; }
+  .product-card { width: 100%; }
+  .cart-section { width: 100%; border-left: none; border-top: 1px solid #ddd; }
+}
 </style>
 </head>
 <body>
 
-<aside class="sidebar">
-  <h2>Kategoriyalar</h2>
-  <ul>
-    <li><a href="#" onclick="filterProducts('all')">Ählisi</a></li>
-    <li><a href="#" onclick="filterProducts('kiçi')">Kiçi boý</a></li>
-    <li><a href="#" onclick="filterProducts('orta')">Orta boý</a></li>
-    <li><a href="#" onclick="filterProducts('uly')">Uly boý</a></li>
-    <li><a href="#" onclick="filterProducts('stil')">Stil</a></li>
-    <li><a href="#" onclick="filterProducts('sumka')">Sumkalar</a></li>
-  </ul>
-</aside>
+<header>
+  <div class="logo">MAGDANLY ŞAHER - Onlayn shop</div>
+  <div class="cart-summary" id="cart-summary">Jemi: 0 Manat</div>
+</header>
 
-<main class="main-content">
-  <div class="product-card" data-category="orta">
-    <img src="your-image-url.jpg" alt="Sumka">
-    <h3 class="product-title">Deri Sumka</h3>
-    <p class="product-price">240 Manat</p>
-    
-    <button class="add-to-cart-btn" onclick="toggleOptions(this)">Sepete Goş</button>
+<div class="main-container">
+  <aside class="sidebar">
+    <h2 id="toggle-categories">Kategoriyalar</h2>
+    <ul id="category-list">
+      <li><a href="#" onclick="filterProducts('all')">Ählisi</a></li>
+      <li><a href="#" onclick="filterProducts('kiçi')">Kiçi boý</a></li>
+      <li><a href="#" onclick="filterProducts('orta')">Orta boý</a></li>
+      <li><a href="#" onclick="filterProducts('uly')">Uly boý</a></li>
+      <li><a href="#" onclick="filterProducts('stil')">Stil</a></li>
+      <li><a href="#" onclick="filterProducts('sumkalar')">Sumkalar</a></li>
+    </ul>
+  </aside>
 
-    <div class="cart-options">
-      <div class="option-group">
-        <label>Reňk saýlaň:</label>
-        <div class="color-swatches">
-          <span class="color-swatch active" style="background-color: #000;" onclick="selectColor(this)"></span>
-          <span class="color-swatch" style="background-color: #8B4513;" onclick="selectColor(this)"></span>
-          <span class="color-swatch" style="background-color: #555;" onclick="selectColor(this)"></span>
-          <span class="color-swatch" style="background-color: #3b5998;" onclick="selectColor(this)"></span>
+  <main class="product-grid" id="product-grid">
+    <div class="product-card" data-category="sumkalar">
+      <img src="1794670010007.png" alt="Deri Sumka">
+      <h3 class="product-title">Deri Sumka</h3>
+      <div class="product-price">240 Manat</div>
+      <button class="add-to-cart-btn" onclick="toggleCartOptions(this)">Sepete Goş</button>
+
+      <div class="cart-options">
+        <div class="option-group">
+          <label>Reňk saýlaň:</label>
+          <div class="color-swatches">
+            <span class="color-swatch active" style="background: #000;" onclick="selectColor(this, 'Garau')"></span>
+            <span class="color-swatch" style="background: #8B4513;" onclick="selectColor(this, 'Goňur')"></span>
+            <span class="color-swatch" style="background: #555;" onclick="selectColor(this, 'Çal')"></span>
+            <span class="color-swatch" style="background: #2b5c8f;" onclick="selectColor(this, 'Gök')"></span>
+          </div>
         </div>
-      </div>
-      <div class="option-group">
-        <label>Sany:</label>
-        <input type="number" value="1" min="1">
+        <div class="option-group">
+          <label>Sany:</label>
+          <input type="number" class="qty-input" value="1" min="1">
+        </div>
+        <button class="confirm-btn" onclick="addToCart(this, 'Deri Sumka', 240)">Tassyklamak</button>
       </div>
     </div>
-  </div>
-</main>
+  </main>
+
+  <section class="cart-section">
+    <h2>Sebet</h2>
+    <ul class="cart-items" id="cart-items">
+      <li>Sebet boş</li>
+    </ul>
+    <div class="cart-total" id="cart-total">Jemi: 0 Manat</div>
+  </section>
+</div>
 
 <script>
-  function toggleOptions(btn) {
-    const optionsDiv = btn.nextElementSibling;
-    optionsDiv.classList.toggle('active');
+// Category Toggle
+document.getElementById('toggle-categories').addEventListener('click', function() {
+  this.classList.toggle('collapsed');
+  document.getElementById('category-list').classList.toggle('collapsed');
+});
+
+// Category Filter
+function filterProducts(category) {
+  const cards = document.querySelectorAll('.product-card');
+  cards.forEach(card => {
+    if (category === 'all' || card.dataset.category.includes(category)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// Show Cart Options
+function toggleCartOptions(button) {
+  const options = button.nextElementSibling;
+  options.classList.toggle('active');
+}
+
+// Color Selection
+function selectColor(element, colorName) {
+  const parent = element.parentElement;
+  parent.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
+  element.classList.add('active');
+  element.dataset.selectedColor = colorName;
+}
+
+// Cart Data
+let cart = [];
+
+// Add to Cart
+function addToCart(button, productName, price) {
+  const options = button.parentElement;
+  const selectedColorEl = options.querySelector('.color-swatch.active');
+  const color = selectedColorEl ? selectedColorEl.dataset.selectedColor || 'Garau' : 'Garau';
+  const quantity = parseInt(options.querySelector('.qty-input').value) || 1;
+
+  cart.push({ name: productName, price: price, color: color, quantity: quantity });
+  
+  updateCartUI();
+  options.classList.remove('active');
+}
+
+// Update Cart UI
+function updateCartUI() {
+  const cartItemsList = document.getElementById('cart-items');
+  const cartTotalEl = document.getElementById('cart-total');
+  const cartSummaryEl = document.getElementById('cart-summary');
+  
+  cartItemsList.innerHTML = '';
+  let total = 0;
+
+  cart.forEach(item => {
+    const itemTotal = item.price * item.quantity;
+    total += itemTotal;
+    
+    const li = document.createElement('li');
+    li.className = 'cart-item';
+    li.innerHTML = `<strong>${item.name}</strong> - ${item.color}<br>Sany: ${item.quantity} x ${item.price} Manat = ${itemTotal} Manat`;
+    cartItemsList.appendChild(li);
+  });
+
+  if (cart.length === 0) {
+    cartItemsList.innerHTML = '<li>Sebet boş</li>';
   }
 
-  function selectColor(element) {
-    const parent = element.parentElement;
-    parent.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
-    element.classList.add('active');
-  }
-
-  function filterProducts(category) {
-    const cards = document.querySelectorAll('.product-card');
-    cards.forEach(card => {
-      if (category === 'all' || card.dataset.category === category) {
-        card.style.display = 'block';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-  }
+  cartTotalEl.textContent = `Jemi: ${total} Manat`;
+  cartSummaryEl.textContent = `Jemi: ${total} Manat`;
+}
 </script>
 
 </body>
