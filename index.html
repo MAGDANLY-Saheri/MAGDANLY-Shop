@@ -36,24 +36,22 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
 .add-to-cart-btn { background: #007bff; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; }
 
 /* Cart Options */
-.cart-options { margin-top: 15px; text-align: left; display: none; }
+.cart-options { margin-top: 15px; text-align: left; display: none; border-top: 1px solid #eee; padding-top: 12px; }
 .cart-options.active { display: block; }
-.option-group { margin-bottom: 10px; }
-.option-group label { display: block; margin-bottom: 5px; color: #555; }
-.color-swatches { display: flex; gap: 10px; }
-.color-swatch { width: 30px; height: 30px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
-.color-swatch.active { border-color: #000; }
-.qty-input { width: 60px; padding: 5px; font-size: 16px; }
-.confirm-btn { background: #28a745; color: #fff; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; }
+.option-title { font-weight: bold; margin-bottom: 10px; color: #333; font-size: 15px; }
+.color-qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 6px 8px; background: #f8f9fa; border-radius: 6px; }
+.color-info { display: flex; align-items: center; gap: 10px; }
+.color-dot { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #999; display: inline-block; }
+.qty-input { width: 65px; padding: 5px; font-size: 16px; text-align: center; border: 1px solid #ccc; border-radius: 4px; }
+.confirm-btn { background: #28a745; color: #fff; border: none; padding: 12px 20px; border-radius: 4px; cursor: pointer; font-size: 16px; width: 100%; margin-top: 10px; font-weight: bold; }
 
-/* Cart Drawer/Section */
-.cart-section { width: 300px; background: #fff; border-left: 1px solid #ddd; padding: 20px; }
+/* Cart Drawer */
+.cart-section { width: 320px; background: #fff; border-left: 1px solid #ddd; padding: 20px; }
 .cart-section h2 { font-size: 18px; margin-bottom: 15px; color: #333; }
 .cart-items { list-style: none; margin-bottom: 20px; }
-.cart-item { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; font-size: 14px; }
-.cart-total { font-size: 18px; font-weight: bold; color: #333; border-top: 2px solid #ddd; padding-top: 10px; }
+.cart-item { border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px; font-size: 14px; display: flex; justify-content: space-between; align-items: center; }
+.remove-btn { background: #dc3545; color: #fff; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 12px; }
 
-/* Responsive */
 @media (max-width: 768px) {
   .main-container { flex-direction: column; }
   .sidebar { width: 100%; border-right: none; border-bottom: 1px solid #ddd; }
@@ -71,39 +69,130 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
 
 <div class="main-container">
   <aside class="sidebar">
-    <h2 id="toggle-categories">Kategoriyalar</h2>
+    <h2 id="toggle-categories">Sumkalaryň kategoriyasy</h2>
     <ul id="category-list">
-      <li><a href="#" onclick="filterProducts('all')">Ählisi</a></li>
-      <li><a href="#" onclick="filterProducts('kiçi')">Kiçi boý</a></li>
-      <li><a href="#" onclick="filterProducts('orta')">Orta boý</a></li>
-      <li><a href="#" onclick="filterProducts('uly')">Uly boý</a></li>
-      <li><a href="#" onclick="filterProducts('stil')">Stil</a></li>
-      <li><a href="#" onclick="filterProducts('sumkalar')">Sumkalar</a></li>
+      <li><a href="#" onclick="filterProducts('all'); return false;">Ählisi</a></li>
+      <li><a href="#" onclick="filterProducts('kiçi'); return false;">Kiçi boý</a></li>
+      <li><a href="#" onclick="filterProducts('orta'); return false;">Orta boý</a></li>
+      <li><a href="#" onclick="filterProducts('uly'); return false;">Uly boý</a></li>
+      <li><a href="#" onclick="filterProducts('stil'); return false;">Stil</a></li>
     </ul>
   </aside>
 
   <main class="product-grid" id="product-grid">
-    <div class="product-card" data-category="sumkalar">
+    <!-- Ürün 1 -->
+    <div class="product-card" data-category="stil">
       <img src="1794670010007.png" alt="Deri Sumka">
       <h3 class="product-title">Deri Sumka</h3>
       <div class="product-price">240 Manat</div>
       <button class="add-to-cart-btn" onclick="toggleCartOptions(this)">Sepete Goş</button>
 
       <div class="cart-options">
-        <div class="option-group">
-          <label>Reňk saýlaň:</label>
-          <div class="color-swatches">
-            <span class="color-swatch active" style="background: #000;" onclick="selectColor(this, 'Garau')"></span>
-            <span class="color-swatch" style="background: #8B4513;" onclick="selectColor(this, 'Goňur')"></span>
-            <span class="color-swatch" style="background: #555;" onclick="selectColor(this, 'Çal')"></span>
-            <span class="color-swatch" style="background: #2b5c8f;" onclick="selectColor(this, 'Gök')"></span>
-          </div>
+        <div class="option-title">Reňk we sanyny saýlaň:</div>
+        <div class="color-qty-row" data-color="Gara">
+          <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
         </div>
-        <div class="option-group">
-          <label>Sany:</label>
-          <input type="number" class="qty-input" value="1" min="1">
+        <div class="color-qty-row" data-color="Ak">
+          <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Goňur">
+          <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Mele">
+          <div class="color-info"><span class="color-dot" style="background: #D2B48C;"></span><span>Mele</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Çal">
+          <div class="color-info"><span class="color-dot" style="background: #6c757d;"></span><span>Çal</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Gök">
+          <div class="color-info"><span class="color-dot" style="background: #2b5c8f;"></span><span>Gök</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
         </div>
         <button class="confirm-btn" onclick="addToCart(this, 'Deri Sumka', 240)">Tassyklamak</button>
+      </div>
+    </div>
+
+    <!-- Ürün 2 -->
+    <div class="product-card" data-category="kiçi">
+      <img src="1794670014070.png" alt="Kiçi Sumka">
+      <h3 class="product-title">Kiçi Sumka</h3>
+      <div class="product-price">240 Manat</div>
+      <button class="add-to-cart-btn" onclick="toggleCartOptions(this)">Sepete Goş</button>
+
+      <div class="cart-options">
+        <div class="option-title">Reňk we sanyny saýlaň:</div>
+        <div class="color-qty-row" data-color="Gara">
+          <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Ak">
+          <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Goňur">
+          <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Mele">
+          <div class="color-info"><span class="color-dot" style="background: #D2B48C;"></span><span>Mele</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <button class="confirm-btn" onclick="addToCart(this, 'Kiçi Sumka', 240)">Tassyklamak</button>
+      </div>
+    </div>
+
+    <!-- Ürün 3 -->
+    <div class="product-card" data-category="orta">
+      <img src="1794670030523.png" alt="Orta Sumka">
+      <h3 class="product-title">Orta Sumka</h3>
+      <div class="product-price">240 Manat</div>
+      <button class="add-to-cart-btn" onclick="toggleCartOptions(this)">Sepete Goş</button>
+
+      <div class="cart-options">
+        <div class="option-title">Reňk we sanyny saýlaň:</div>
+        <div class="color-qty-row" data-color="Gara">
+          <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Goňur">
+          <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Çal">
+          <div class="color-info"><span class="color-dot" style="background: #6c757d;"></span><span>Çal</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <button class="confirm-btn" onclick="addToCart(this, 'Orta Sumka', 240)">Tassyklamak</button>
+      </div>
+    </div>
+
+    <!-- Ürün 4 -->
+    <div class="product-card" data-category="uly">
+      <img src="1794670041761.png" alt="Uly Sumka">
+      <h3 class="product-title">Uly Sumka</h3>
+      <div class="product-price">240 Manat</div>
+      <button class="add-to-cart-btn" onclick="toggleCartOptions(this)">Sepete Goş</button>
+
+      <div class="cart-options">
+        <div class="option-title">Reňk we sanyny saýlaň:</div>
+        <div class="color-qty-row" data-color="Gara">
+          <div class="color-info"><span class="color-dot" style="background: #000000;"></span><span>Gara</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Ak">
+          <div class="color-info"><span class="color-dot" style="background: #FFFFFF;"></span><span>Ak</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <div class="color-qty-row" data-color="Goňur">
+          <div class="color-info"><span class="color-dot" style="background: #8B4513;"></span><span>Goňur</span></div>
+          <input type="number" class="qty-input" value="0" min="0">
+        </div>
+        <button class="confirm-btn" onclick="addToCart(this, 'Uly Sumka', 240)">Tassyklamak</button>
       </div>
     </div>
   </main>
@@ -113,7 +202,6 @@ header { background: #fff; padding: 15px 20px; border-bottom: 1px solid #ddd; di
     <ul class="cart-items" id="cart-items">
       <li>Sebet boş</li>
     </ul>
-    <div class="cart-total" id="cart-total">Jemi: 0 Manat</div>
   </section>
 </div>
 
@@ -142,46 +230,65 @@ function toggleCartOptions(button) {
   options.classList.toggle('active');
 }
 
-// Color Selection
-function selectColor(element, colorName) {
-  const parent = element.parentElement;
-  parent.querySelectorAll('.color-swatch').forEach(el => el.classList.remove('active'));
-  element.classList.add('active');
-  element.dataset.selectedColor = colorName;
-}
-
 // Cart Data
 let cart = [];
 
-// Add to Cart
+// Add Multiple Colors/Quantities to Cart
 function addToCart(button, productName, price) {
   const options = button.parentElement;
-  const selectedColorEl = options.querySelector('.color-swatch.active');
-  const color = selectedColorEl ? selectedColorEl.dataset.selectedColor || 'Garau' : 'Garau';
-  const quantity = parseInt(options.querySelector('.qty-input').value) || 1;
+  const rows = options.querySelectorAll('.color-qty-row');
+  let addedAny = false;
 
-  cart.push({ name: productName, price: price, color: color, quantity: quantity });
-  
+  rows.forEach(row => {
+    const color = row.dataset.color;
+    const input = row.querySelector('.qty-input');
+    const quantity = parseInt(input.value) || 0;
+
+    if (quantity > 0) {
+      addedAny = true;
+      const existing = cart.find(item => item.name === productName && item.color === color);
+      if (existing) {
+        existing.quantity += quantity;
+      } else {
+        cart.push({ name: productName, price: price, color: color, quantity: quantity });
+      }
+      input.value = 0;
+    }
+  });
+
+  if (addedAny) {
+    updateCartUI();
+    options.classList.remove('active');
+  }
+}
+
+// Remove Item from Cart
+function removeFromCart(index) {
+  cart.splice(index, 1);
   updateCartUI();
-  options.classList.remove('active');
 }
 
 // Update Cart UI
 function updateCartUI() {
   const cartItemsList = document.getElementById('cart-items');
-  const cartTotalEl = document.getElementById('cart-total');
   const cartSummaryEl = document.getElementById('cart-summary');
   
   cartItemsList.innerHTML = '';
   let total = 0;
 
-  cart.forEach(item => {
+  cart.forEach((item, index) => {
     const itemTotal = item.price * item.quantity;
     total += itemTotal;
     
     const li = document.createElement('li');
     li.className = 'cart-item';
-    li.innerHTML = `<strong>${item.name}</strong> - ${item.color}<br>Sany: ${item.quantity} x ${item.price} Manat = ${itemTotal} Manat`;
+    li.innerHTML = `
+      <div>
+        <strong>${item.name}</strong> - ${item.color}<br>
+        Sany: ${item.quantity} x ${item.price} Manat = ${itemTotal} Manat
+      </div>
+      <button class="remove-btn" onclick="removeFromCart(${index})">Poz</button>
+    `;
     cartItemsList.appendChild(li);
   });
 
@@ -189,7 +296,6 @@ function updateCartUI() {
     cartItemsList.innerHTML = '<li>Sebet boş</li>';
   }
 
-  cartTotalEl.textContent = `Jemi: ${total} Manat`;
   cartSummaryEl.textContent = `Jemi: ${total} Manat`;
 }
 </script>
