@@ -1,394 +1,467 @@
 <!DOCTYPE html>
 <html lang="tm">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAGDANLY ONLINE SHOP</title>
-    <style>
-        :root {
-            --primary: #0cc0df;
-            --secondary: #ff2a5f;
-            --text: #222222;
-            --light: #fdfbf7;
-            --white: #ffffff;
-            --cream: #e8dec5;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAGDANLY ONLINE SHOP</title>
+  <style>
+    :root {
+      --primary: #9acd32;
+      --secondary: #2f2a5f;
+      --text: #222222;
+      --light: #fdfbf7;
+      --white: #ffffff;
+      --cream: #e8dec5;
+    }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
-        body { background-color: var(--light); color: var(--text); padding-bottom: 90px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+    body { background-color: var(--light); color: var(--text); padding-bottom: 90px; }
 
-        /* Header */
-        header { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            padding: 15px 20px; 
-            background: var(--cream); 
-            border-bottom: 2px solid #dfd3b5; 
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
-        }
-        .logo { 
-            font-size: 1.4rem; 
-            font-weight: 900; 
-            color: #1a1a1a; 
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            background: rgba(255, 255, 255, 0.8);
-            padding: 4px 10px;
-            border-radius: 8px;
-        }
-        .header-actions { display: flex; align-items: center; gap: 10px; }
-        .lang-select { padding: 8px 12px; border-radius: 8px; border: 1px solid #c5bba0; background: var(--white); font-weight: bold; cursor: pointer; }
-        .cart-btn { background: var(--secondary); color: var(--white); padding: 8px 15px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; }
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      background: var(--cream);
+      border-bottom: 2px solid #dfd3b5;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
 
-        /* Banner */
-        .banner { 
-            background: linear-gradient(135deg, #65a30d 0%, #a3e635 100%); 
-            color: #1a3305; 
-            padding: 25px 20px; 
-            border-radius: 12px; 
-            margin: 15px; 
-            display: flex; 
-            align-items: center; 
-            justify-content: space-between; 
-            gap: 15px;
-            box-shadow: 0 4px 15px rgba(101, 163, 13, 0.2);
-        }
-        .banner-text h1 { font-size: 1.6rem; margin-bottom: 8px; text-shadow: 0 1px 2px rgba(255,255,255,0.4); }
-        .banner-img { max-width: 120px; border-radius: 8px; border: 2px solid rgba(255,255,255,0.5); }
+    .logo { font-size: 1.25rem; font-weight: bold; color: var(--secondary); text-transform: uppercase; }
 
-        /* Categories */
-        .categories { display: flex; gap: 10px; overflow-x: auto; padding: 10px 15px; scrollbar-width: none; }
-        .categories::-webkit-scrollbar { display: none; }
-        .cat-btn { background: var(--white); border: none; padding: 10px 20px; border-radius: 20px; font-weight: 600; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: 0.3s; }
-        .cat-btn.active { background: var(--secondary); color: var(--white); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
 
-        /* Product Grid */
-        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 15px; }
-        .product-card { background: var(--white); border-radius: 12px; padding: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-        .product-card img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; cursor: pointer; }
-        .product-info { padding: 10px 0; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
-        .product-name { font-size: 1rem; font-weight: bold; margin-bottom: 5px; }
-        .product-price { font-weight: bold; color: var(--secondary); font-size: 1.1rem; margin: 5px 0; }
-        .color-options { display: flex; gap: 8px; margin: 10px 0; }
-        .color-dot { width: 22px; height: 22px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; }
-        .color-dot.active { border-color: #333; }
-        .add-btn { width: 100%; border: none; padding: 12px; border-radius: 8px; background: var(--secondary); color: var(--white); font-weight: bold; cursor: pointer; }
+    select {
+      padding: 8px 12px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      background-color: var(--white);
+      font-weight: bold;
+    }
 
-        /* Bottom Nav */
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: var(--white); display: flex; justify-content: space-around; padding: 12px; border-top: 1px solid #ddd; z-index: 900; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 0.8rem; text-decoration: none; color: #666; cursor: pointer; }
+    .cart-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-        /* Color Overlay */
-        .overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 2000; justify-content: center; align-items: center; }
-        .overlay img { max-width: 90%; max-height: 80%; border-radius: 8px; }
+    /* Banner */
+    .banner {
+      background: var(--primary);
+      margin: 15px;
+      padding: 25px 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
 
-        /* Cart Modal */
-        .cart-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1500; justify-content: center; align-items: flex-end; }
-        .cart-content { width: 100%; background: var(--white); border-radius: 20px 20px 0 0; padding: 20px; max-height: 80vh; overflow-y: auto; }
-        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
-        .qty-controls { display: flex; align-items: center; gap: 10px; }
-        .qty-btn { width: 30px; height: 30px; border: 1px solid #ccc; background: var(--light); border-radius: 5px; font-weight: bold; cursor: pointer; }
-        .msg-btn { width: 100%; border: none; padding: 12px; border-radius: 8px; color: var(--white); font-weight: bold; cursor: pointer; margin-top: 10px; display: block; text-align: center; text-decoration: none; }
-    </style>
+    .banner-text h1 { font-size: 1.5rem; color: var(--white); margin-bottom: 10px; }
+    .banner-text p { font-size: 0.95rem; color: var(--white); opacity: 0.9; }
+    .banner-img { max-width: 120px; border-radius: 10px; }
+
+    /* Categories */
+    .categories {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      padding: 0 15px 15px;
+      margin-bottom: 15px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-btn {
+      background: var(--white);
+      border: 1px solid #ddd;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: bold;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .cat-btn.active {
+      background: var(--primary);
+      color: var(--white);
+      border-color: var(--primary);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      padding: 0 15px;
+    }
+    .product-card {
+      background: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .product-info { padding: 10px 0; flex-grow: 1; }
+    .product-name { font-size: 1.0rem; font-weight: bold; margin-bottom: 5px; }
+    .product-price { font-size: 1.1rem; font-weight: bold; color: var(--primary); margin-bottom: 10px; }
+
+    .color-options { display: flex; gap: 8px; margin-bottom: 10px; }
+    .color-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+    .color-dot.active { border-color: var(--secondary); }
+
+    .add-btn {
+      background: #ff1493;
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    /* Cart Modal */
+    .cart-modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+    .cart-content {
+      background: var(--white);
+      width: 100%;
+      max-width: 450px;
+      border-radius: 20px;
+      padding: 20px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 10px; }
+    .qty-btn { border: none; background: #eee; width: 30px; height: 30px; border-radius: 50%; font-weight: bold; cursor: pointer; }
+
+    .order-btn {
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; width: 100%;
+      background: var(--white);
+      display: flex;
+      justify-content: space-around;
+      padding: 12px;
+      box-shadow: 0 -2px 5px rgba(0,0,0,0.05);
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.8rem; color: #666; }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">MAGDANLY ONLINE SHOP</div>
-        <div class="header-actions">
-            <select class="lang-select" id="langSelect" onchange="setLanguage(this.value)">
-                <option value="tm">TM</option>
-                <option value="ru">RU</option>
-                <option value="tr">TR</option>
-            </select>
-            <a href="#" class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></a>
-        </div>
-    </header>
-
-    <div class="banner">
-        <div class="banner-text">
-            <h1 id="bannerTitle">BIO Kilit</h1>
-            <p id="bannerDesc">Barmak yzy bilen açylýan sumkalar</p>
-        </div>
-        <img class="banner-img" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" alt="Bio Kilit">
+  <header>
+    <div class="logo">MAGDANLY ONLINE SHOP</div>
+    <div class="header-actions">
+      <select id="langSelect" onchange="changeLanguage(this.value)">
+        <option value="tm">TM</option>
+        <option value="ru">RU</option>
+        <option value="tr">TR</option>
+      </select>
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
     </div>
+  </header>
 
-    <div class="categories">
-        <button class="cat-btn active" onclick="filterCategory('all', this)" id="catAll">Ählisi</button>
-        <button class="cat-btn" onclick="filterCategory('backpack', this)" id="catBackpack">Rýukzaklar</button>
-        <button class="cat-btn" onclick="filterCategory('handbag', this)" id="catHandbag">El sumkalary</button>
-        <button class="cat-btn" onclick="filterCategory('bio', this)" id="catBio">Bio Kilit</button>
+  <div class="banner">
+    <div class="banner-text">
+      <h1 id="bannerTitle">BIO Kilit</h1>
+      <p id="bannerDesc">Barmak yzy bilen açylýan sumkalar</p>
     </div>
+    <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80" alt="Bio Lock Bag" class="banner-img">
+  </div>
 
-    <div class="product-grid" id="productGrid"></div>
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCategory('all', this)" id="catAll">Ählisi</button>
+    <button class="cat-btn" onclick="filterCategory('backpack', this)" id="catBackpack">Rýukzaklar</button>
+    <button class="cat-btn" onclick="filterCategory('handbag', this)" id="catHandbag">El sumkalary</button>
+    <button class="cat-btn" onclick="filterCategory('bio', this)" id="catBio">BIO Kilit</button>
+  </div>
 
-    <div class="bottom-nav">
-        <div class="nav-item" onclick="scrollToTop()">🏠 <span id="navHome">Baş sahypa</span></div>
-        <div class="nav-item" onclick="openCategories()">📂 <span id="navCats">Kategoriýalar</span></div>
-        <div class="nav-item" onclick="openCart()">🛒 <span id="navCart">Sebet</span></div>
-        <div class="nav-item">👤 <span id="navProfile">Profil</span></div>
+  <div class="product-grid" id="productGrid"></div>
+
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-content">
+      <h2 id="cartTitle">Sebet</h2>
+      <div id="cartItems"></div>
+      <h3 id="cartTotal">Jemi: 0 TMT</h3>
+      <button class="order-btn" onclick="sendOrder('whatsapp')" id="btnWA">WhatsApp bilen ibermek</button>
+      <button class="order-btn" style="background: #2ea2f8;" onclick="sendOrder('imo')" id="btnIMO">IMO bilen ibermek</button>
+      <button class="order-btn" style="background: #ccc; margin-top: 10px;" onclick="closeCart()" id="btnClose">Ýapmak</button>
     </div>
+  </div>
 
-    <div class="overlay" id="imageOverlay" onclick="this.style.display='none'">
-        <img id="overlayImg" src="" alt="Zoomed">
-    </div>
+  <div class="bottom-nav">
+    <div class="nav-item"><span>🏠</span><span id="navHome">Baş sahypa</span></div>
+    <div class="nav-item"><span>📂</span><span id="navCats">Kategoriýalar</span></div>
+    <div class="nav-item"><span>🛒</span><span id="navCart">Sebet</span></div>
+    <div class="nav-item"><span>👤</span><span id="navProfile">Profil</span></div>
+  </div>
 
-    <div class="cart-modal" id="cartModal">
-        <div class="cart-content">
-            <h2 id="cartTitle" style="margin-bottom: 10px;">Sebet</h2>
-            <div id="cartItems"></div>
-            <h3 style="margin-top: 15px; margin-bottom: 10px;">Jemi: <span id="cartTotal">0</span> TMT</h3>
-            
-            <button class="msg-btn" style="background: #25D366;" onclick="sendOrder('whatsapp')">WhatsApp bilen ibermek</button>
-            <button class="msg-btn" style="background: #0099ff;" onclick="sendOrder('imo')">IMO bilen ibermek</button>
-            
-            <button class="add-btn" style="background: #666; margin-top: 10px;" onclick="closeCart()" id="closeBtn">Ýapmak</button>
-        </div>
-    </div>
+  <script>
+    const translations = {
+      tm: {
+        bannerTitle: "BIO Kilit",
+        bannerDesc: "Barmak yzy bilen açylýan sumkalar",
+        catAll: "Ählisi",
+        catBackpack: "Rýukzaklar",
+        catHandbag: "El sumkalary",
+        catBio: "BIO Kilit",
+        navHome: "Baş sahypa",
+        navCats: "Kategoriýalar",
+        navCart: "Sebet",
+        navProfile: "Profil",
+        cartTitle: "Sebet",
+        btnWA: "WhatsApp bilen ibermek",
+        btnIMO: "IMO bilen ibermek",
+        btnClose: "Ýapmak",
+        add: "Sebede goş",
+        added: "Sebede goşuldy!"
+      },
+      ru: {
+        bannerTitle: "BIO Замок",
+        bannerDesc: "Сумки с открытием по отпечатку пальца",
+        catAll: "Все",
+        catBackpack: "Рюкзаки",
+        catHandbag: "Сумки",
+        catBio: "BIO Замок",
+        navHome: "Главная",
+        navCats: "Категории",
+        navCart: "Корзина",
+        navProfile: "Профиль",
+        cartTitle: "Корзина",
+        btnWA: "Отправить через WhatsApp",
+        btnIMO: "Отправить через IMO",
+        btnClose: "Закрыть",
+        add: "В корзину",
+        added: "Добавлено!"
+      },
+      tr: {
+        bannerTitle: "BIO Kilit",
+        bannerDesc: "Parmak izi ile açılan çantalar",
+        catAll: "Tümü",
+        catBackpack: "Sırt Çantaları",
+        catHandbag: "El Çantaları",
+        catBio: "BIO Kilit",
+        navHome: "Ana Sayfa",
+        navCats: "Kategoriler",
+        navCart: "Sepet",
+        navProfile: "Profil",
+        cartTitle: "Sepet",
+        btnWA: "WhatsApp ile Gönder",
+        btnIMO: "IMO ile Gönder",
+        btnClose: "Kapat",
+        add: "Sepete Ekle",
+        added: "Eklendi!"
+      }
+    };
 
-    <script>
-        const translations = {
-            tm: {
-                bannerTitle: "BIO Kilit",
-                bannerDesc: "Barmak yzy bilen açylýan sumkalar",
-                catAll: "Ählisi",
-                catBackpack: "Rýukzaklar",
-                catHandbag: "El sumkalary",
-                catBio: "Bio Kilit",
-                navHome: "Baş sahypa",
-                navCats: "Kategoriýalar",
-                navCart: "Sebet",
-                navProfile: "Profil",
-                cartTitle: "Sebet",
-                closeBtn: "Ýapmak",
-                add: "Sebede goş",
-                added: "Sebede goşuldy!",
-                color: "Reňk"
-            },
-            ru: {
-                bannerTitle: "BIO Замок",
-                bannerDesc: "Сумки с открытием по отпечатку пальца",
-                catAll: "Все",
-                catBackpack: "Рюкзаки",
-                catHandbag: "Сумки",
-                catBio: "BIO Замок",
-                navHome: "Главная",
-                navCats: "Категории",
-                navCart: "Корзина",
-                navProfile: "Профиль",
-                cartTitle: "Корзина",
-                closeBtn: "Закрыть",
-                add: "В корзину",
-                added: "Добавлено!",
-                color: "Цвет"
-            },
-            tr: {
-                bannerTitle: "BIO Kilit",
-                bannerDesc: "Parmak izi ile açılan çantalar",
-                catAll: "Tümü",
-                catBackpack: "Sırt Çantaları",
-                catHandbag: "El Çantaları",
-                catBio: "BIO Kilit",
-                navHome: "Ana Sayfa",
-                navCats: "Kategoriler",
-                navCart: "Sepet",
-                navProfile: "Profil",
-                cartTitle: "Sepet",
-                closeBtn: "Kapat",
-                add: "Sepete Ekle",
-                added: "Sepete Eklendi!",
-                color: "Renk"
-            }
-        };
+    const products = [
+      { id: 1, name: "Şäher Rýukzagy 'Urban'", price: 340, category: "backpack", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80", colors: ["#ff0033", "#000000"] },
+      { id: 2, name: "Zenan Deri Sumkasy", price: 480, category: "handbag", img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=300&q=80", colors: ["#ff0033", "#000000"] },
+      { id: 3, name: "Biometrik Rýukzak", price: 600, category: "bio", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=300&q=80", colors: ["#000000", "#111827"] }
+    ];
 
-        const products = [
-            { id: 1, name: "Şäher Rýukzagy 'Urban'", category: "backpack", price: 340, colors: ["#ff0055", "#111111"], img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500" },
-            { id: 2, name: "Zenan Deri Sumkasy", category: "handbag", price: 480, colors: ["#ff0033", "#000000"], img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500" },
-            { id: 3, name: "Biometrik Rýukzak", category: "bio", price: 600, colors: ["#333333", "#223355"], img: "https://images.unsplash.com/photo-1547949003-9792a18a2601?w=500" },
-            { id: 4, name: "Zenan Sumkasy", category: "handbag", price: 450, colors: ["#ff0000", "#000000"], img: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=500" }
-        ];
+    let activeCategory = 'all';
+    let selectedColors = {};
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let currentLang = localStorage.getItem('lang') || 'tm';
 
-        let currentLang = 'tm';
-        let activeCategory = 'all';
-        let selectedColors = {};
-        let cart = [];
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+      document.documentElement.lang = lang;
+      
+      const t = translations[lang];
+      document.getElementById('bannerTitle').innerText = t.bannerTitle;
+      document.getElementById('bannerDesc').innerText = t.bannerDesc;
+      document.getElementById('catAll').innerText = t.catAll;
+      document.getElementById('catBackpack').innerText = t.catBackpack;
+      document.getElementById('catHandbag').innerText = t.catHandbag;
+      document.getElementById('catBio').innerText = t.catBio;
+      document.getElementById('navHome').innerText = t.navHome;
+      document.getElementById('navCats').innerText = t.navCats;
+      document.getElementById('navCart').innerText = t.navCart;
+      document.getElementById('navProfile').innerText = t.navProfile;
+      document.getElementById('cartTitle').innerText = t.cartTitle;
+      document.getElementById('btnWA').innerText = t.btnWA;
+      document.getElementById('btnIMO').innerText = t.btnIMO;
+      document.getElementById('btnClose').innerText = t.btnClose;
 
-        function setLanguage(lang) {
-            currentLang = lang;
-            const t = translations[lang];
-            document.getElementById('bannerTitle').innerText = t.bannerTitle;
-            document.getElementById('bannerDesc').innerText = t.bannerDesc;
-            document.getElementById('catAll').innerText = t.catAll;
-            document.getElementById('catBackpack').innerText = t.catBackpack;
-            document.getElementById('catHandbag').innerText = t.catHandbag;
-            document.getElementById('catBio').innerText = t.catBio;
-            document.getElementById('navHome').innerText = t.navHome;
-            document.getElementById('navCats').innerText = t.navCats;
-            document.getElementById('navCart').innerText = t.navCart;
-            document.getElementById('navProfile').innerText = t.navProfile;
-            document.getElementById('cartTitle').innerText = t.cartTitle;
-            document.getElementById('closeBtn').innerText = t.closeBtn;
-            
-            renderProducts(activeCategory);
-            renderCart();
-        }
+      renderProducts();
+      updateCartUI();
+    }
 
-        function filterCategory(cat, element) {
-            activeCategory = cat;
-            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            element.classList.add('active');
-            renderProducts(cat);
-        }
+    function filterCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
 
-        function renderProducts(cat) {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = '';
+    function selectColor(productId, color) {
+      selectedColors[productId] = color;
+      document.querySelectorAll(`.colors-${productId} .color-dot`).forEach(d => d.classList.remove('active'));
+      event.target.classList.add('active');
+    }
 
-            const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const color = selectedColors[productId] || product.colors[0];
+      
+      const existing = cart.find(item => item.id === productId && item.color === color);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, price: product.price, color: color, qty: 1 });
+      }
+      
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartUI();
+      alert(translations[currentLang].added);
+    }
 
-            filtered.forEach(product => {
-                if (!selectedColors[product.id]) selectedColors[product.id] = product.colors[0];
-                
-                const card = document.createElement('div');
-                card.className = 'product-card';
-                card.innerHTML = `
-                    <img src="${product.img}" onclick="openImage('${product.img}')">
-                    <div class="product-info">
-                        <div>
-                            <div class="product-name">${product.name}</div>
-                            <div class="product-price">${product.price} TMT</div>
-                            <div class="color-options">
-                                ${product.colors.map(color => `
-                                    <div class="color-dot ${selectedColors[product.id] === color ? 'active' : ''}" 
-                                         style="background: ${color}" 
-                                         onclick="selectColor(${product.id}, '${color}')"></div>
-                                `).join('')}
-                            </div>
-                        </div>
-                        <button class="add-btn" onclick="addToCart(${product.id})">${translations[currentLang].add}</button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.innerText = totalItems;
 
-        function selectColor(productId, color) {
-            selectedColors[productId] = color;
-            renderProducts(activeCategory);
-        }
+      const container = document.getElementById('cartItems');
+      container.innerHTML = '';
+      let total = 0;
 
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            const color = selectedColors[productId];
-            const existing = cart.find(i => i.id === productId && i.color === color);
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div>
+            <h4>${item.name}</h4>
+            <p><span style="display:inline-block;width:12px;height:12px;background:${item.color};border-radius:50%;margin-right:5px;"></span> ${item.price} TMT</p>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${item.id}, '${item.color}', -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, '${item.color}', 1)">+</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
 
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ ...product, color, qty: 1 });
-            }
+      document.getElementById('cartTotal').innerText = `Jemi: ${total} TMT`;
+    }
 
-            updateCartUI();
-            alert(translations[currentLang].added);
-        }
+    function changeQty(id, color, delta) {
+      const index = cart.findIndex(i => i.id === id && i.color === color);
+      if (index !== -1) {
+        cart[index].qty += delta;
+        if (cart[index].qty <= 0) cart.splice(index, 1);
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartUI();
+      }
+    }
 
-        function updateCartUI() {
-            const count = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cartCount').innerText = count;
-            renderCart();
-        }
+    function openCart() { document.getElementById('cartModal').style.display = 'flex'; }
+    function closeCart() { document.getElementById('cartModal').style.display = 'none'; }
 
-        function renderCart() {
-            const container = document.getElementById('cartItems');
-            container.innerHTML = '';
-            let total = 0;
+    function sendOrder(app) {
+      if (cart.length === 0) return;
+      
+      let text = "Salam! Täze sargyt bar:\n";
+      cart.forEach(item => {
+        text += `- ${item.name} | Reňk: ${item.color} | Sany: ${item.qty} | Bahasy: ${item.price} TMT\n`;
+      });
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      text += `\nJemi: ${total} TMT`;
 
-            cart.forEach(item => {
-                total += item.price * item.qty;
-                const div = document.createElement('div');
-                div.className = 'cart-item';
-                div.innerHTML = `
-                    <div>
-                        <h4>${item.name}</h4>
-                        <p>${translations[currentLang].color}: <span style="display:inline-block;width:12px;height:12px;background:${item.color};border-radius:50%;border:1px solid #999;"></span></p>
-                        <p>${item.price} TMT</p>
-                    </div>
-                    <div class="qty-controls">
-                        <button class="qty-btn" onclick="changeQty(${item.id}, '${item.color}', -1)">-</button>
-                        <span>${item.qty}</span>
-                        <button class="qty-btn" onclick="changeQty(${item.id}, '${item.color}', 1)">+</button>
-                    </div>
-                `;
-                container.appendChild(div);
-            });
+      const phone = "99364535381";
+      const encoded = encodeURIComponent(text);
 
-            document.getElementById('cartTotal').innerText = total;
-        }
+      if (app === 'whatsapp') {
+        window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
+      } else if (app === 'imo') {
+        window.open(`imo://chat?jid=${phone}&message=${encoded}`, '_blank');
+      }
+    }
 
-        function changeQty(id, color, delta) {
-            const index = cart.findIndex(i => i.id === id && i.color === color);
-            if (index !== -1) {
-                cart[index].qty += delta;
-                if (cart[index].qty <= 0) cart.splice(index, 1);
-                updateCartUI();
-            }
-        }
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+      
+      const filtered = activeCategory === 'all' 
+        ? products 
+        : products.filter(p => p.category === activeCategory);
 
-        function sendOrder(app) {
-            if (cart.length === 0) {
-                alert("Sebediňiz boş!");
-                return;
-            }
+      filtered.forEach(p => {
+        const defaultColor = selectedColors[p.id] || p.colors[0];
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-price">${p.price} TMT</div>
+            <div class="color-options colors-${p.id}">
+              ${p.colors.map(c => `<span class="color-dot ${c === defaultColor ? 'active' : ''}" style="background:${c}" onclick="selectColor(${p.id}, '${c}')"></span>`).join('')}
+            </div>
+          </div>
+          <button class="add-btn" onclick="addToCart(${p.id})">${translations[currentLang].add}</button>
+        `;
+        grid.appendChild(card);
+      });
+    }
 
-            let text = "Salam! Täze sargyt bar:\n\n";
-            cart.forEach(item => {
-                text += `• ${item.name}\n  Reňk: ${item.color} | Sany: ${item.qty} | Bahasy: ${item.price * item.qty} TMT\n`;
-            });
-            text += `\nJemi: ${document.getElementById('cartTotal').innerText} TMT`;
-
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(text).catch(() => {});
-            }
-
-            const encoded = encodeURIComponent(text);
-            const phone = "99364535381";
-
-            if (app === 'whatsapp') {
-                window.open(`https://wa.me/${phone}?text=${encoded}`, '_blank');
-            } else if (app === 'imo') {
-                window.open(`imo://send?phone=${phone}&text=${encoded}`, '_blank');
-            }
-
-            cart = [];
-            updateCartUI();
-            closeCart();
-        }
-
-        function openImage(src) {
-            document.getElementById('overlayImg').src = src;
-            document.getElementById('imageOverlay').style.display = 'flex';
-        }
-
-        function openCart() {
-            document.getElementById('cartModal').style.display = 'flex';
-        }
-
-        function closeCart() {
-            document.getElementById('cartModal').style.display = 'none';
-        }
-
-        function openCategories() {
-            window.scrollTo({ top: 300, behavior: 'smooth' });
-        }
-
-        function scrollToTop() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        setLanguage('tm');
-    </script>
+    document.getElementById('langSelect').value = currentLang;
+    changeLanguage(currentLang);
+  </script>
 </body>
 </html>
